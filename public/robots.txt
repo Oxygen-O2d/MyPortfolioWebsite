@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://oxygen-o2d.github.io/MyPortfolioWebsite/sitemap.xml

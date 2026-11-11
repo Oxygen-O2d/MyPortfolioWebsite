@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#08090d"/>
+      <stop offset="100%" stop-color="#121620"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <radialGradient id="glowGrad" cx="50%" cy="30%" r="60%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#08090d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="630" fill="url(#bgGrad)"/>
+  <rect width="1200" height="630" fill="url(#glowGrad)"/>
+
+  <!-- Subtle Border Frame -->
+  <rect x="40" y="40" width="1120" height="550" rx="24" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="2"/>
+
+  <!-- Logo Pill -->
+  <rect x="90" y="90" width="48" height="48" rx="12" fill="rgba(16,185,129,0.12)" stroke="rgba(16,185,129,0.3)" stroke-width="1.5"/>
+  <text x="114" y="122" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif" font-size="20" font-weight="bold" fill="#10b981" text-anchor="middle">PT</text>
+
+  <rect x="150" y="96" width="310" height="36" rx="18" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+  <circle cx="168" cy="114" r="5" fill="#10b981"/>
+  <text x="184" y="121" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', monospace" font-size="14" font-weight="600" fill="#34d399">AI / ML Systems Engineer Portfolio</text>
+
+  <!-- Title & Headline -->
+  <text x="90" y="240" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif" font-size="64" font-weight="800" fill="#ffffff" letter-spacing="-1">Pratham Tailor</text>
+  <text x="90" y="300" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif" font-size="30" font-weight="600" fill="url(#accentGrad)">Edge RAG Architectures · Computer Vision · Deep Learning Forensics</text>
+
+  <!-- Description -->
+  <text x="90" y="360" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif" font-size="20" font-weight="400" fill="#94a3b8">Zero-latency client-side AI pipelines, multi-stage neural forensics, and production computer vision.</text>
+
+  <!-- Stat Pills -->
+  <g transform="translate(90, 440)">
+    <rect width="230" height="90" rx="16" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.08)"/>
+    <text x="24" y="44" font-family="-apple-system, BlinkMacSystemFont, 'SF Mono', monospace" font-size="28" font-weight="700" fill="#10b981">&lt;8ms</text>
+    <text x="24" y="68" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif" font-size="14" font-weight="500" fill="#cbd5e1">Edge RAG Search Latency</text>
+  </g>
+
+  <g transform="translate(340, 440)">
+    <rect width="230" height="90" rx="16" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.08)"/>
+    <text x="24" y="44" font-family="-apple-system, BlinkMacSystemFont, 'SF Mono', monospace" font-size="28" font-weight="700" fill="#06b6d4">94.7%</text>
+    <text x="24" y="68" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif" font-size="14" font-weight="500" fill="#cbd5e1">Forensics Detection AUC</text>
+  </g>
+
+  <g transform="translate(590, 440)">
+    <rect width="230" height="90" rx="16" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.08)"/>
+    <text x="24" y="44" font-family="-apple-system, BlinkMacSystemFont, 'SF Mono', monospace" font-size="28" font-weight="700" fill="#10b981">$0</text>
+    <text x="24" y="68" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif" font-size="14" font-weight="500" fill="#cbd5e1">Backend Cloud Cost</text>
+  </g>
+
+  <g transform="translate(840, 440)">
+    <rect width="230" height="90" rx="16" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.08)"/>
+    <text x="24" y="44" font-family="-apple-system, BlinkMacSystemFont, 'SF Mono', monospace" font-size="28" font-weight="700" fill="#f8fafc">4+</text>
+    <text x="24" y="68" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif" font-size="14" font-weight="500" fill="#cbd5e1">Core Architectures</text>
+  </g>
+</svg>

@@ -1,540 +1,67 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pratham Tailor - AI/ML Engineer Portfolio</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #0a192f;
-            color: #ccd6f6;
-        }
-        .glassmorphism {
-            background: rgba(10, 25, 47, 0.85);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(45, 212, 191, 0.1);
-        }
-        .accent-color { color: #64ffda; }
-        .accent-bg { background-color: #64ffda; }
-        .accent-border { border-color: #64ffda; }
-        .nav-link {
-            transition: color 0.3s ease;
-        }
-        .nav-link:hover, .nav-link.active {
-            color: #64ffda;
-        }
-        .section-fade-in {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-        }
-        .section-fade-in.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        .fixed-sidebar {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-            transition-delay: 0.8s; /* Delay to appear after main content fades in */
-        }
-        .fixed-sidebar.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0a192f;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #233554;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #8892b0;
-        }
-        .skill-bar-progress {
-            transition: width 1.5s cubic-bezier(0.25, 1, 0.5, 1);
-        }
-        @keyframes progress-bar-animation {
-            from { width: 100%; }
-            to { width: 0%; }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <!-- Primary Meta Tags -->
+  <title>Pratham Tailor — AI / ML Systems Engineer Portfolio</title>
+  <meta name="title" content="Pratham Tailor — AI / ML Systems Engineer Portfolio" />
+  <meta name="description" content="Portfolio of Pratham Tailor: AI/ML Systems Engineer specializing in zero-latency client-side RAG architectures, multi-stage deep learning forensics, and production computer vision pipelines." />
+  <meta name="keywords" content="Pratham Tailor, AI Engineer, ML Engineer, RAG, Chrome Extension MV3, Deep Learning Forensics, Computer Vision, YOLOv8, PyTorch, Cryptography" />
+  <meta name="author" content="Pratham Tailor" />
+  <meta name="theme-color" content="#08090d" />
+  <link rel="canonical" href="https://oxygen-o2d.github.io/MyPortfolioWebsite/" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="apple-touch-icon" href="./favicon.svg" />
+
+  <!-- OpenGraph / Facebook / LinkedIn / Discord -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://oxygen-o2d.github.io/MyPortfolioWebsite/" />
+  <meta property="og:title" content="Pratham Tailor — AI / ML Systems Engineer Portfolio" />
+  <meta property="og:description" content="Production architectural case studies: In-Browser Manifest V3 RAG, Spatial-Temporal Deepfake Forensics, and Real-Time YOLOv8 Vision Systems." />
+  <meta property="og:image" content="./og-image.svg" />
+  <meta property="og:site_name" content="Pratham Tailor Portfolio" />
+
+  <!-- Twitter / X -->
+  <meta property="twitter:card" content="summary_large_image" />
+  <meta property="twitter:url" content="https://oxygen-o2d.github.io/MyPortfolioWebsite/" />
+  <meta property="twitter:title" content="Pratham Tailor — AI / ML Systems Engineer Portfolio" />
+  <meta property="twitter:description" content="Production architectural case studies: In-Browser Manifest V3 RAG, Spatial-Temporal Deepfake Forensics, and Real-Time YOLOv8 Vision Systems." />
+  <meta property="twitter:image" content="./og-image.svg" />
+
+  <!-- Typography Optimization -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- JSON-LD Structured Data for Google Rich Search -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Pratham Tailor",
+    "url": "https://oxygen-o2d.github.io/MyPortfolioWebsite/",
+    "jobTitle": "AI / ML Systems Engineer",
+    "knowsAbout": [
+      "Retrieval-Augmented Generation",
+      "Computer Vision",
+      "Deep Learning",
+      "Neural Forensics",
+      "Client-Side Architecture",
+      "Applied Cryptography"
+    ],
+    "sameAs": [
+      "https://github.com/Oxygen-O2d",
+      "https://www.linkedin.com/in/pratham-tailor"
+    ]
+  }
+  </script>
 </head>
-<body class="antialiased leading-relaxed">
-
-    <!-- Header & Navigation -->
-    <header id="header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 glassmorphism shadow-md">
-        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
-            <a href="#hero" class="text-2xl font-bold accent-color">PT</a>
-            <nav class="hidden md:flex space-x-8 items-center">
-                <a href="#about" class="nav-link text-sm">About</a>
-                <a href="#projects" class="nav-link text-sm">Projects</a>
-                <a href="#skills" class="nav-link text-sm">Skills</a>
-                <a href="#contact" class="nav-link text-sm">Contact</a>
-                <a href="#" class="text-sm accent-color border border-current px-4 py-2 rounded-md hover:bg-teal-500/10 transition-colors duration-300">Resume</a>
-            </nav>
-            <button id="mobile-menu-btn" class="md:hidden">
-                <i data-lucide="menu" class="h-6 w-6 accent-color"></i>
-            </button>
-        </div>
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4">
-             <a href="#about" class="block py-2 nav-link">About</a>
-             <a href="#projects" class="block py-2 nav-link">Projects</a>
-             <a href="#skills" class="block py-2 nav-link">Skills</a>
-             <a href="#contact" class="block py-2 nav-link">Contact</a>
-             <a href="#" class="block mt-2 text-center accent-color border border-current px-4 py-2 rounded-md hover:bg-teal-500/10 transition-colors duration-300">Resume</a>
-        </div>
-    </header>
-
-    <main class="container mx-auto px-6 md:px-12 lg:px-24">
-
-        <!-- Hero Section -->
-        <section id="hero" class="min-h-screen flex items-center justify-center text-center section-fade-in">
-            <div>
-                <p class="text-lg accent-color mb-4">Hi, my name is</p>
-                <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold text-slate-100">Pratham Tailor.</h1>
-                <h2 class="text-4xl md:text-6xl lg:text-7xl font-bold text-slate-400 mt-2">I build intelligent systems.</h2>
-                <p class="mt-6 max-w-2xl mx-auto text-slate-400">
-                    I'm an AI/ML engineer specializing in building (and occasionally designing) exceptional digital experiences. Currently, I’m focused on developing robust machine learning models and deploying them at scale.
-                </p>
-                <div class="mt-8 flex justify-center gap-4">
-                    <a href="#projects" class="accent-bg text-gray-900 font-semibold px-6 py-3 rounded-md hover:opacity-90 transition-opacity">View My Projects</a>
-                    <a href="#contact" class="text-accent-color border border-current px-6 py-3 rounded-md hover:bg-teal-500/10 transition-colors">Get In Touch</a>
-                </div>
-            </div>
-        </section>
-
-        <!-- About Section -->
-        <section id="about" class="py-24 section-fade-in">
-            <h2 class="text-3xl font-bold mb-8 flex items-center gap-4"><span class="accent-color">01.</span> About Me</h2>
-            <div class="grid md:grid-cols-5 gap-12 items-center">
-                <div class="md:col-span-3 text-slate-400 space-y-4">
-                    <p>
-                        Hello! I'm Pratham, an engineer passionate about the intersection of data, algorithms, and software. My journey into the world of AI began during my studies, where I was fascinated by the potential of machines to learn from data and make intelligent decisions.
-                    </p>
-                    <p>
-                        Since then, I've had the privilege of working on a variety of challenging projects, from developing natural language processing models that understand human sentiment to building computer vision systems that can detect objects in real-time. My goal is to leverage my skills to create innovative solutions that solve real-world problems.
-                    </p>
-                    <p>
-                        When I'm not in front of a computer, I enjoy hiking, exploring new coffee shops, and keeping up with the latest advancements in the tech world.
-                    </p>
-                </div>
-                <div class="md:col-span-2">
-                    <div class="relative group">
-                        <div class="absolute -inset-1 bg-gradient-to-r from-teal-400 to-blue-500 rounded-lg blur opacity-75 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"></div>
-                        <img src="https://placehold.co/400x400/0a192f/64ffda?text=AI+Engineer" alt="AI Engineer Pratham Tailor" class="relative rounded-lg w-full h-full object-cover">
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Projects Section -->
-        <section id="projects" class="py-24 section-fade-in">
-             <h2 class="text-3xl font-bold mb-8 flex items-center gap-4"><span class="accent-color">02.</span> My Projects</h2>
-             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                
-                <!-- Project Card 1 -->
-                <div class="glassmorphism rounded-lg p-6 flex flex-col hover:-translate-y-2 transition-transform duration-300">
-                    <div class="flex justify-between items-center mb-4">
-                        <i data-lucide="folder-git-2" class="w-10 h-10 accent-color"></i>
-                        <div class="flex space-x-3">
-                            <a href="#" class="text-slate-400 hover:accent-color transition-colors"><i data-lucide="github" class="w-5 h-5"></i></a>
-                            <a href="#" class="text-slate-400 hover:accent-color transition-colors"><i data-lucide="external-link" class="w-5 h-5"></i></a>
-                        </div>
-                    </div>
-                    <h3 class="text-xl font-bold text-slate-100 mb-2">Real-time Object Detection</h3>
-                    <p class="text-slate-400 text-sm flex-grow">A computer vision model using YOLOv8 to detect and classify multiple objects in a live video stream with high accuracy.</p>
-                    <div class="mt-4 flex flex-wrap gap-2 text-xs text-slate-400">
-                        <span class="bg-gray-700/50 px-2 py-1 rounded-full">Python</span>
-                        <span class="bg-gray-700/50 px-2 py-1 rounded-full">PyTorch</span>
-                        <span class="bg-gray-700/50 px-2 py-1 rounded-full">OpenCV</span>
-                        <span class="bg-gray-700/50 px-2 py-1 rounded-full">YOLOv8</span>
-                    </div>
-                </div>
-
-                <!-- Project Card 2 -->
-                <div class="glassmorphism rounded-lg p-6 flex flex-col hover:-translate-y-2 transition-transform duration-300">
-                    <div class="flex justify-between items-center mb-4">
-                        <i data-lucide="folder-git-2" class="w-10 h-10 accent-color"></i>
-                         <div class="flex space-x-3">
-                            <a href="#" class="text-slate-400 hover:accent-color transition-colors"><i data-lucide="github" class="w-5 h-5"></i></a>
-                        </div>
-                    </div>
-                    <h3 class="text-xl font-bold text-slate-100 mb-2">Customer Churn Prediction</h3>
-                    <p class="text-slate-400 text-sm flex-grow">Developed a classification model to predict customer churn, achieving 92% accuracy and enabling proactive retention strategies.</p>
-                    <div class="mt-4 flex flex-wrap gap-2 text-xs text-slate-400">
-                        <span class="bg-gray-700/50 px-2 py-1 rounded-full">Scikit-learn</span>
-                        <span class="bg-gray-700/50 px-2 py-1 rounded-full">Pandas</span>
-                        <span class="bg-gray-700/50 px-2 py-1 rounded-full">XGBoost</span>
-                        <span class="bg-gray-700/50 px-2 py-1 rounded-full">Flask</span>
-                    </div>
-                </div>
-
-                <!-- Project Card 3 -->
-                <div class="glassmorphism rounded-lg p-6 flex flex-col hover:-translate-y-2 transition-transform duration-300">
-                    <div class="flex justify-between items-center mb-4">
-                        <i data-lucide="folder-git-2" class="w-10 h-10 accent-color"></i>
-                         <div class="flex space-x-3">
-                            <a href="#" class="text-slate-400 hover:accent-color transition-colors"><i data-lucide="github" class="w-5 h-5"></i></a>
-                            <a href="#" class="text-slate-400 hover:accent-color transition-colors"><i data-lucide="external-link" class="w-5 h-5"></i></a>
-                        </div>
-                    </div>
-                    <h3 class="text-xl font-bold text-slate-100 mb-2">Neural Style Transfer</h3>
-                    <p class="text-slate-400 text-sm flex-grow">An implementation of a CNN-based model to transfer the artistic style of one image onto another, creating unique artworks.</p>
-                    <div class="mt-4 flex flex-wrap gap-2 text-xs text-slate-400">
-                        <span class="bg-gray-700/50 px-2 py-1 rounded-full">TensorFlow</span>
-                        <span class="bg-gray-700/50 px-2 py-1 rounded-full">Keras</span>
-                        <span class="bg-gray-700/50 px-2 py-1 rounded-full">Streamlit</span>
-                        <span class="bg-gray-700/50 px-2 py-1 rounded-full">PIL</span>
-                    </div>
-                </div>
-
-             </div>
-        </section>
-
-        <!-- Skills Section -->
-        <section id="skills" class="py-24 section-fade-in">
-            <h2 class="text-3xl font-bold mb-12 flex items-center gap-4"><span class="accent-color">03.</span> My Skills</h2>
-            <div class="max-w-4xl mx-auto">
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
-                    <!-- Skill Item 1: Python -->
-                    <div class="w-full">
-                        <div class="flex justify-between items-center mb-2">
-                            <div class="flex items-center gap-3">
-                                <i data-lucide="cpu" class="w-6 h-6 accent-color"></i>
-                                <span class="font-semibold text-slate-300">Python</span>
-                            </div>
-                            <span class="text-sm font-semibold accent-color">95%</span>
-                        </div>
-                        <div class="w-full bg-slate-700 rounded-full h-2.5">
-                            <div class="accent-bg h-2.5 rounded-full skill-bar-progress" style="width: 0%" data-width="95%"></div>
-                        </div>
-                    </div>
-                    <!-- Skill Item 2: TensorFlow -->
-                    <div class="w-full">
-                        <div class="flex justify-between items-center mb-2">
-                            <div class="flex items-center gap-3">
-                                <i data-lucide="brain-circuit" class="w-6 h-6 accent-color"></i>
-                                <span class="font-semibold text-slate-300">TensorFlow</span>
-                            </div>
-                            <span class="text-sm font-semibold accent-color">85%</span>
-                        </div>
-                        <div class="w-full bg-slate-700 rounded-full h-2.5">
-                            <div class="accent-bg h-2.5 rounded-full skill-bar-progress" style="width: 0%" data-width="85%"></div>
-                        </div>
-                    </div>
-                    <!-- Skill Item 3: PyTorch -->
-                    <div class="w-full">
-                        <div class="flex justify-between items-center mb-2">
-                            <div class="flex items-center gap-3">
-                                <i data-lucide="brain-circuit" class="w-6 h-6 accent-color"></i>
-                                <span class="font-semibold text-slate-300">PyTorch</span>
-                            </div>
-                            <span class="text-sm font-semibold accent-color">88%</span>
-                        </div>
-                        <div class="w-full bg-slate-700 rounded-full h-2.5">
-                            <div class="accent-bg h-2.5 rounded-full skill-bar-progress" style="width: 0%" data-width="88%"></div>
-                        </div>
-                    </div>
-                    <!-- Skill Item 4: Scikit-learn -->
-                    <div class="w-full">
-                        <div class="flex justify-between items-center mb-2">
-                            <div class="flex items-center gap-3">
-                                <i data-lucide="bar-chart-3" class="w-6 h-6 accent-color"></i>
-                                <span class="font-semibold text-slate-300">Scikit-learn</span>
-                            </div>
-                            <span class="text-sm font-semibold accent-color">92%</span>
-                        </div>
-                        <div class="w-full bg-slate-700 rounded-full h-2.5">
-                            <div class="accent-bg h-2.5 rounded-full skill-bar-progress" style="width: 0%" data-width="92%"></div>
-                        </div>
-                    </div>
-                    <!-- Skill Item 5: SQL -->
-                    <div class="w-full">
-                        <div class="flex justify-between items-center mb-2">
-                            <div class="flex items-center gap-3">
-                                <i data-lucide="database" class="w-6 h-6 accent-color"></i>
-                                <span class="font-semibold text-slate-300">SQL</span>
-                            </div>
-                            <span class="text-sm font-semibold accent-color">80%</span>
-                        </div>
-                        <div class="w-full bg-slate-700 rounded-full h-2.5">
-                            <div class="accent-bg h-2.5 rounded-full skill-bar-progress" style="width: 0%" data-width="80%"></div>
-                        </div>
-                    </div>
-                    <!-- Skill Item 6: AWS -->
-                    <div class="w-full">
-                        <div class="flex justify-between items-center mb-2">
-                            <div class="flex items-center gap-3">
-                                <i data-lucide="cloud" class="w-6 h-6 accent-color"></i>
-                                <span class="font-semibold text-slate-300">AWS</span>
-                            </div>
-                            <span class="text-sm font-semibold accent-color">75%</span>
-                        </div>
-                        <div class="w-full bg-slate-700 rounded-full h-2.5">
-                            <div class="accent-bg h-2.5 rounded-full skill-bar-progress" style="width: 0%" data-width="75%"></div>
-                        </div>
-                    </div>
-                    <!-- Skill Item 7: Docker -->
-                    <div class="w-full">
-                        <div class="flex justify-between items-center mb-2">
-                            <div class="flex items-center gap-3">
-                                <i data-lucide="container" class="w-6 h-6 accent-color"></i>
-                                <span class="font-semibold text-slate-300">Docker</span>
-                            </div>
-                            <span class="text-sm font-semibold accent-color">85%</span>
-                        </div>
-                        <div class="w-full bg-slate-700 rounded-full h-2.5">
-                            <div class="accent-bg h-2.5 rounded-full skill-bar-progress" style="width: 0%" data-width="85%"></div>
-                        </div>
-                    </div>
-                    <!-- Skill Item 8: Git -->
-                    <div class="w-full">
-                        <div class="flex justify-between items-center mb-2">
-                            <div class="flex items-center gap-3">
-                                <i data-lucide="git-branch-plus" class="w-6 h-6 accent-color"></i>
-                                <span class="font-semibold text-slate-300">Git</span>
-                            </div>
-                            <span class="text-sm font-semibold accent-color">90%</span>
-                        </div>
-                        <div class="w-full bg-slate-700 rounded-full h-2.5">
-                            <div class="accent-bg h-2.5 rounded-full skill-bar-progress" style="width: 0%" data-width="90%"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact Section -->
-        <section id="contact" class="py-24 text-center section-fade-in">
-             <h2 class="text-3xl font-bold mb-4 flex items-center gap-4 justify-center"><span class="accent-color">04.</span> Get In Touch</h2>
-             <p class="max-w-xl mx-auto text-slate-400 mb-12">
-                I'm currently open to new opportunities and collaborations. Whether you have a question or just want to say hi, my inbox is always open. Feel free to send me a message using the form below!
-             </p>
-             <form id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" class="max-w-xl mx-auto text-left">
-                <div class="flex flex-col gap-6">
-                    <div class="flex flex-col md:flex-row gap-6">
-                        <input type="text" name="name" placeholder="Your Name" required class="w-full bg-slate-700/50 border border-slate-600 rounded-md p-3 text-slate-300 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-accent-color transition duration-300">
-                        <input type="email" name="email" placeholder="Your Email" required class="w-full bg-slate-700/50 border border-slate-600 rounded-md p-3 text-slate-300 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-accent-color transition duration-300">
-                    </div>
-                    <textarea name="message" placeholder="Your Message" rows="5" required class="w-full bg-slate-700/50 border border-slate-600 rounded-md p-3 text-slate-300 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-accent-color transition duration-300"></textarea>
-                    <button type="submit" class="accent-bg text-gray-900 font-semibold px-8 py-3 rounded-md hover:opacity-90 transition-opacity text-lg w-full md:w-auto md:self-center">
-                        Send Message
-                    </button>
-                </div>
-            </form>
-        </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="py-8 text-center text-slate-400 text-sm">
-        <div class="flex justify-center space-x-6 mb-4">
-            <a href="#" class="hover:accent-color transition-colors"><i data-lucide="github" class="w-6 h-6"></i></a>
-            <a href="#" class="hover:accent-color transition-colors"><i data-lucide="linkedin" class="w-6 h-6"></i></a>
-            <a href="#" class="hover:accent-color transition-colors"><i data-lucide="twitter" class="w-6 h-6"></i></a>
-        </div>
-        <p>Designed & Built by Pratham Tailor</p>
-        <p class="text-xs mt-1">Inspired by modern web design trends.</p>
-    </footer>
-
-    <!-- Left Social Sidebar -->
-    <div id="left-sidebar" class="hidden md:flex fixed bottom-0 left-10 w-10 flex-col items-center gap-6 fixed-sidebar">
-        <a href="#" class="text-slate-400 hover:text-accent-color hover:-translate-y-1 transition-all duration-300"><i data-lucide="github" class="w-5 h-5"></i></a>
-        <a href="#" class="text-slate-400 hover:text-accent-color hover:-translate-y-1 transition-all duration-300"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
-        <a href="#" class="text-slate-400 hover:text-accent-color hover:-translate-y-1 transition-all duration-300"><i data-lucide="twitter" class="w-5 h-5"></i></a>
-        <div class="h-24 w-px bg-slate-600 mt-2"></div>
-    </div>
-
-    <!-- Right Email Sidebar -->
-    <div id="right-sidebar" class="hidden md:flex fixed bottom-0 right-10 w-10 flex-col items-center gap-6 fixed-sidebar">
-        <a href="mailto:pratham.tailor@email.com" class="text-sm text-slate-400 hover:text-accent-color hover:-translate-y-1 transition-all duration-300" style="writing-mode: vertical-rl;">
-            pratham.tailor@email.com
-        </a>
-        <div class="h-24 w-px bg-slate-600 mt-2"></div>
-    </div>
-
-    <!-- Success Alert -->
-    <div id="success-alert" class="fixed bottom-5 left-1/2 z-50 p-4 rounded-lg glassmorphism w-full max-w-sm transition-transform duration-500 shadow-lg overflow-hidden" style="transform: translate(-50%, calc(100% + 20px)); border-color: #64ffda;">
-        <div class="flex items-start">
-            <div class="inline-flex items-center justify-center flex-shrink-0 w-8 h-8 accent-bg rounded-lg text-gray-900">
-                <i data-lucide="check-circle-2" class="w-5 h-5"></i>
-            </div>
-            <div class="ml-3 text-sm font-normal text-slate-300">Message sent successfully! I'll be in touch soon.</div>
-            <button type="button" id="alert-close-btn" class="ml-auto -mx-1.5 -my-1.5 bg-slate-800/50 text-slate-400 hover:text-white rounded-lg focus:ring-2 focus:ring-slate-500 p-1.5 hover:bg-slate-700 inline-flex items-center justify-center h-8 w-8" aria-label="Close">
-                <span class="sr-only">Close</span>
-                <i data-lucide="x" class="w-4 h-4"></i>
-            </button>
-        </div>
-        <div id="alert-progress" class="absolute bottom-0 left-0 h-1 accent-bg"></div>
-    </div>
-
-    <script>
-        lucide.createIcons();
-
-        // --- CORE NAVIGATION & ANIMATIONS ---
-
-        // Mobile menu toggle
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        mobileMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
-
-        // Header shadow on scroll
-        const header = document.getElementById('header');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 10) {
-                header.classList.add('shadow-lg');
-            } else {
-                header.classList.remove('shadow-lg');
-            }
-        });
-
-        // Sidebar visibility on scroll
-        const leftSidebar = document.getElementById('left-sidebar');
-        const rightSidebar = document.getElementById('right-sidebar');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > window.innerHeight * 0.5) { // Show after scrolling 50% of the viewport height
-                leftSidebar.classList.add('visible');
-                rightSidebar.classList.add('visible');
-            } else {
-                leftSidebar.classList.remove('visible');
-                rightSidebar.classList.remove('visible');
-            }
-        });
-
-        // Section fade-in on scroll and nav link highlighting
-        const sections = document.querySelectorAll('section');
-        const navLinks = document.querySelectorAll('.nav-link');
-        
-        const sectionObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    // Fade in the section
-                    entry.target.classList.add('visible');
-                    
-                    // Highlight the corresponding nav link
-                    const id = entry.target.getAttribute('id');
-                    navLinks.forEach(link => {
-                        link.classList.remove('active');
-                        if (link.getAttribute('href') === `#${id}`) {
-                            link.classList.add('active');
-                        }
-                    });
-                }
-            });
-        }, { rootMargin: '-30% 0px -30% 0px' });
-
-        sections.forEach(section => {
-            if (section.id !== 'hero') {
-                 sectionObserver.observe(section);
-            }
-        });
-
-        // Make hero visible on initial load
-        window.addEventListener('load', () => {
-            document.getElementById('hero').classList.add('visible');
-        });
-        
-        // Animate skill bars when they become visible
-        const skillBars = document.querySelectorAll('.skill-bar-progress');
-        const skillsSection = document.getElementById('skills');
-
-        const skillObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    skillBars.forEach(bar => {
-                        bar.style.width = bar.dataset.width;
-                    });
-                    skillObserver.unobserve(skillsSection); // Animate only once
-                }
-            });
-        }, { threshold: 0.5 });
-
-        skillObserver.observe(skillsSection);
-
-
-        // --- CONTACT FORM & SUCCESS ALERT ---
-
-        const contactForm = document.getElementById('contact-form');
-        const successAlert = document.getElementById('success-alert');
-        const alertProgress = document.getElementById('alert-progress');
-        const alertCloseBtn = document.getElementById('alert-close-btn');
-        let alertTimeout;
-
-        contactForm.addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            const formData = new FormData(this);
-            const action = this.getAttribute('action');
-
-            fetch(action, {
-                method: 'POST',
-                body: formData,
-                headers: {
-                    'Accept': 'application/json'
-                }
-            }).then(response => {
-                if (response.ok) {
-                    contactForm.reset();
-                    showAlert();
-                } else {
-                    response.json().then(data => {
-                        if (Object.hasOwn(data, 'errors')) {
-                            // This uses the browser's native alert. For a fully custom solution,
-                            // you could create another styled alert for errors.
-                            alert("Error: " + data["errors"].map(error => error["message"]).join(", "));
-                        } else {
-                            alert('Oops! There was a problem submitting your form');
-                        }
-                    })
-                }
-            }).catch(error => {
-                alert('Oops! There was a problem submitting your form');
-            });
-        });
-
-        function showAlert() {
-            clearTimeout(alertTimeout);
-            
-            // Reset and start the progress bar animation
-            alertProgress.style.animation = 'none';
-            // Trigger a reflow to restart the animation if it was interrupted
-            void alertProgress.offsetWidth; 
-            alertProgress.style.animation = 'progress-bar-animation 5s linear forwards';
-
-            // Slide the alert into view from the bottom
-            successAlert.style.transform = 'translate(-50%, 0)';
-            lucide.createIcons(); 
-            
-            alertTimeout = setTimeout(() => {
-                hideAlert();
-            }, 5000); // Hide after 5 seconds
-        }
-
-        function hideAlert() {
-             // Slide the alert out of view
-             successAlert.style.transform = 'translate(-50%, calc(100% + 20px))';
-             // Stop the animation if closed manually
-             alertProgress.style.animation = 'none';
-        }
-
-        alertCloseBtn.addEventListener('click', hideAlert);
-
-    </script>
+<body class="bg-[#08090d] text-slate-100 antialiased selection:bg-emerald-500 selection:text-black">
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
 </body>
 </html>
-
-
