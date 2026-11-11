@@ -17,6 +17,7 @@ export const Navbar: React.FC = () => {
   const navLinks = [
     { label: "Featured Work", href: "#work" },
     { label: "Experience", href: "#experience" },
+    { label: "Education & Honors", href: "#education" },
     { label: "Skills", href: "#skills" },
     { label: "Contact", href: "#contact" }
   ];

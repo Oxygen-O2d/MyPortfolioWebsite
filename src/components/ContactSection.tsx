@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, Copy, Check, Send, Github, Linkedin, MessageSquare, ArrowUpRight } from 'lucide-react';
+import { Mail, Copy, Check, Send, Github, Linkedin, MessageSquare, ArrowUpRight, Phone } from 'lucide-react';
 import { profileData } from '../data/profile';
 
 export const ContactSection: React.FC = () => {
@@ -101,6 +101,23 @@ export const ContactSection: React.FC = () => {
               </a>
             </div>
           </div>
+
+          {/* Direct Phone / WhatsApp Option */}
+          {profileData.phone && (
+            <div className="glass-panel p-4 rounded-xl border border-white/[0.08] flex items-center justify-between">
+              <div>
+                <div className="text-[11px] font-mono text-slate-400">Direct Phone / WhatsApp</div>
+                <div className="text-sm font-mono font-semibold text-white">{profileData.phone}</div>
+              </div>
+              <a
+                href={`tel:${profileData.phone}`}
+                className="px-3.5 py-1.5 rounded-lg bg-white/[0.05] hover:bg-emerald-500/20 text-slate-200 hover:text-emerald-300 border border-white/[0.1] text-xs font-semibold transition-all flex items-center gap-1.5"
+              >
+                <Phone className="w-3.5 h-3.5 text-emerald-400" />
+                <span>Call</span>
+              </a>
+            </div>
+          )}
 
           {/* Social Channels Bento */}
           <div className="grid grid-cols-2 gap-3">

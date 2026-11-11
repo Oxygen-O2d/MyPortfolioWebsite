@@ -2,46 +2,46 @@ import { SkillCategory } from '../types';
 
 export const skillCategories: SkillCategory[] = [
   {
-    title: "AI, Deep Learning & LLMs",
-    description: "Core algorithms, neural architectures, and edge retrieval pipelines",
+    title: "AI, Machine Learning & Deep Learning",
+    description: "Neural architectures, embeddings, model optimization, and time-series",
     skills: [
-      { name: "PyTorch & Torchvision", level: "Production", focus: "Custom model training & multi-stage neural architectures" },
-      { name: "Retrieval-Augmented Generation (RAG)", level: "Production", focus: "In-browser BM25 ranking, chunking & LLM orchestration" },
+      { name: "PyTorch & Torchvision", level: "Production", focus: "Custom model training, transfer learning & neural architectures" },
+      { name: "Retrieval-Augmented Generation (RAG)", level: "Production", focus: "In-browser BM25 ranking, chunking & LLM streaming orchestration" },
       { name: "YOLOv8 & Object Localization", level: "Production", focus: "Transfer learning, mAP optimization & edge inference" },
-      { name: "Xception & Bi-LSTM Sequences", level: "Advanced", focus: "Spatial-temporal deepfake media forensics" },
-      { name: "Steganalysis & Noise Filters (SRM)", level: "Advanced", focus: "Microscopic pixel residue & PRNU analysis" },
-      { name: "Scikit-Learn & ML Foundations", level: "Production", focus: "Classification, regression, cross-validation & metrics" }
+      { name: "LSTM & Time-Series Modeling", level: "Production", focus: "Bidirectional LSTM temporal sequences & AQI forecasting" },
+      { name: "Multimodal Image Embeddings", level: "Advanced", focus: "Feature extraction for price prediction (Amazon ML Hackathon)" },
+      { name: "Scikit-Learn & Classical ML", level: "Production", focus: "Supervised classification, regression, clustering, SMAPE metrics" }
     ]
   },
   {
-    title: "Computer Vision & Graphics",
-    description: "High-throughput image processing, feature extraction, and OCR",
+    title: "Computer Vision & Forensics",
+    description: "Spatial feature extraction, morphology, OCR, and steganalysis",
     skills: [
-      { name: "OpenCV", level: "Production", focus: "Homography, adaptive thresholding, morphological ops, CLAHE" },
-      { name: "EasyOCR & Tesseract", level: "Production", focus: "Domain regex post-processing & character segmentation" },
-      { name: "Video Frame Streaming", level: "Advanced", focus: "Batched frame extraction, optical flow & jitter detection" },
-      { name: "Grad-CAM Explainability", level: "Advanced", focus: "Visual heatmap interpretability for neural models" }
+      { name: "OpenCV", level: "Production", focus: "Homography, adaptive thresholding, bilateral filtering, CLAHE" },
+      { name: "EasyOCR & Alphanumeric Extraction", level: "Production", focus: "Domain regex post-processing & Indian ALPR recognition" },
+      { name: "Steganalysis Rich Models (SRM)", level: "Advanced", focus: "High-pass filtering for PRNU & deepfake pixel residual analysis" },
+      { name: "XceptionNet & Spatial Detection", level: "Advanced", focus: "Fine-tuned deepfake feature representation" }
     ]
   },
   {
-    title: "Software Engineering & Systems",
-    description: "Full-stack development, client sandboxing, and security",
+    title: "Programming Languages & Algorithms",
+    description: "Core algorithmic problem-solving and software engineering foundations",
     skills: [
-      { name: "Python (AsyncIO, NumPy, Pandas)", level: "Production", focus: "High-performance data pipelines & microservices" },
-      { name: "JavaScript / TypeScript (ESNext)", level: "Production", focus: "Modern frontend, DOM manipulation, Offscreen Workers" },
-      { name: "Chrome Manifest V3 Architecture", level: "Production", focus: "Strict CSP compliance, IndexedDB, background workers" },
-      { name: "Applied Cryptography", level: "Advanced", focus: "AES-256-GCM, RSA-4096, ECC, HMAC, X.509 PKI" },
-      { name: "React & Modern UI", level: "Production", focus: "Apple HIG aesthetic, Tailwind CSS, modular components" }
+      { name: "Python", level: "Production", focus: "Data science, PyTorch, AsyncIO, NumPy, Pandas, scripting" },
+      { name: "C & C++", level: "Production", focus: "Data Structures & Algorithms (Dijkstra, Knapsack, Trees, Graphs)" },
+      { name: "Java", level: "Production", focus: "Object-Oriented Programming (OOP), design patterns, multi-threading" },
+      { name: "JavaScript / TypeScript (ES6+)", level: "Production", focus: "Modern frontend, Chrome MV3 Offscreen Workers, React" },
+      { name: "MySQL & Relational Databases", level: "Production", focus: "Schema design, normalization, indexing, complex joins" }
     ]
   },
   {
-    title: "DevOps, Tooling & Workflow",
-    description: "Version control, automated pipelines, and cloud sandboxes",
+    title: "Engineering Tools & Systems",
+    description: "Development environments, version control, and client sandboxing",
     skills: [
-      { name: "Git & GitHub Workflows", level: "Production", focus: "Trunk-based development, semantic commits, CI/CD actions" },
-      { name: "Docker & Containerization", level: "Advanced", focus: "Lightweight multi-stage container optimization" },
-      { name: "Linux / Shell & Windows Batch", level: "Production", focus: "Cross-platform test scripting and deployment automation" },
-      { name: "Streamlit Cloud & Serverless", level: "Production", focus: "Rapid interactive deployment of AI prototypes" }
+      { name: "Git & GitHub", level: "Production", focus: "Collaborative trunk development, code review, CI/CD Actions" },
+      { name: "VS Code & Development Tooling", level: "Production", focus: "Advanced debugging, profiling, extensions" },
+      { name: "Chrome Extension MV3 Architecture", level: "Production", focus: "Strict CSP compliance, IndexedDB, background workers" },
+      { name: "Applied Cryptography", level: "Advanced", focus: "AES-256-GCM, RSA-4096 / ECC, SHA-256 HMAC, X.509 PKI" }
     ]
   }
 ];

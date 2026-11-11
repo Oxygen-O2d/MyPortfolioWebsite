@@ -2,45 +2,59 @@ import { ExperienceItem } from '../types';
 
 export const experienceData: ExperienceItem[] = [
   {
-    id: "ai-engineer-contributor",
-    role: "Open Source AI & Systems Engineer",
-    organization: "Independent & Open Source Ecosystem",
+    id: "gdg-tech-head-aiml",
+    role: "Tech Head & AI/ML Co-Head",
+    organization: "Google Developer Groups (GDG) On Campus",
+    type: "Leadership",
+    period: "2025 — 2026",
+    location: "Surat, India",
+    description: [
+      "Steered dual technical leadership responsibilities across the developer student organization, coordinating events, hackathons, and technical roadmaps.",
+      "Mentored and guided technical leads to architect and deliver high-impact workshops on embeddings, large language models, and practical AI applications.",
+      "Conducted interactive technical Q&A sessions, resolving algorithmic bottlenecks and guiding students through applied machine learning implementations."
+    ],
+    technologies: ["AI/ML Leadership", "Neural Embeddings", "System Design", "Technical Mentorship", "Community Building"]
+  },
+  {
+    id: "gdg-web-dev-head",
+    role: "Web Development Tech Head",
+    organization: "Google Developer Groups (GDG) On Campus",
+    type: "Leadership",
+    period: "2024 — 2025",
+    location: "Surat, India",
+    description: [
+      "Organized and led hands-on technical seminars on modern frontend engineering, component architectures, and responsive web design.",
+      "Structured interactive coding bootcamps for engineering freshers teaching core JavaScript, HTML5/CSS3 semantics, and modern tooling.",
+      "Empowered 100+ junior developers to ship their first web applications and navigate career pathways in software engineering."
+    ],
+    technologies: ["JavaScript (ES6+)", "Web Architectures", "HTML5/CSS3", "Git & GitHub", "Workshop Facilitation"]
+  },
+  {
+    id: "open-source-engineer",
+    role: "AI & Systems Open-Source Engineer",
+    organization: "Independent Open Source Projects",
     type: "Open Source",
     period: "2024 — Present",
-    location: "Remote / India",
+    location: "Remote",
     description: [
-      "Architected PDF RAG Copilot v2.0, designing a browser-native retrieval engine eliminating server infrastructure and heavy WebAssembly to satisfy strict Chrome Manifest V3 CSP.",
-      "Engineered multi-stage deep learning pipelines for deepfake forensic authentication (PyTorch, Xception, Steganalysis Rich Models, Bi-LSTM) benchmarked against FaceForensics++.",
-      "Developed edge computer vision models with YOLOv8 and morphological preprocessing for autonomous license plate detection under challenging visual conditions."
+      "Engineered PDF RAG Copilot v2.0, designing a browser-native retrieval engine eliminating server infrastructure and heavy WebAssembly to satisfy strict Chrome Manifest V3 CSP (<8ms latency).",
+      "Architected AIForensics, a 3-stage deepfake detection pipeline (PyTorch, Xception, Steganalysis Rich Models, Bi-LSTM) benchmarked against FaceForensics++ (94.7% AUC).",
+      "Built Autonomous Indian ALPR utilizing fine-tuned YOLOv8, OpenCV CLAHE morphology, and EasyOCR achieving 91.2% character accuracy under harsh lighting."
     ],
-    technologies: ["Python", "PyTorch", "JavaScript (MV3)", "OpenCV", "YOLOv8", "Cryptography", "FastAPI", "IndexedDB"]
+    technologies: ["PyTorch", "Python", "JavaScript (MV3)", "OpenCV", "YOLOv8", "AES/RSA Cryptography", "IndexedDB"]
   },
   {
-    id: "research-developer",
-    role: "Computer Vision & ML Systems Researcher",
-    organization: "Academic Projects & Engineering Laboratory",
+    id: "amazon-ml-competitor",
+    role: "Machine Learning Researcher & Hackathon Finalist",
+    organization: "Amazon ML Hackathon & Code Unnati Specialization",
     type: "Research",
-    period: "2023 — 2024",
+    period: "2024 — 2025",
     location: "India",
     description: [
-      "Conducted extensive empirical research on deep learning architectures for high-recall object detection, achieving 96.4% mAP50 on custom localized datasets.",
-      "Analyzed the trade-offs between Vision Transformers (ViT) and CNNs in resisting lossy video compression degradation in neural forensics pipelines.",
-      "Built rigorous benchmarking pipelines with automated unit testing suites to simulate adversarial bit-flipping and tamper attacks on encrypted data."
+      "Secured 599th rank out of ~2,000 competing engineering teams across India in the Amazon ML Hackathon, engineering multimodal price prediction using catalog image embeddings.",
+      "Optimized model convergence using Symmetric Mean Absolute Percentage Error (SMAPE) loss functions under tight deadline constraints.",
+      "Developed LSTM-based Air Quality Index (AQI) forecasting models and student performance analytical clustering systems."
     ],
-    technologies: ["PyTorch", "Computer Vision", "TensorFlow", "Scikit-Learn", "NumPy", "Matplotlib", "Bash"]
-  },
-  {
-    id: "technical-community-lead",
-    role: "Technical Lead & Community Contributor",
-    organization: "Developer Student Community",
-    type: "Leadership",
-    period: "2023 — 2024",
-    location: "Campus / Community",
-    description: [
-      "Mentored 60+ junior engineering students in applied machine learning, computer vision architectures, and Git-based collaborative development.",
-      "Organized hands-on technical workshops on fine-tuning object detection models (YOLO), building zero-backend AI tools, and mastering software system design.",
-      "Collaborated across multidisciplinary engineering teams to architect scalable solutions for hackathons and software competitions."
-    ],
-    technologies: ["Technical Mentorship", "System Design", "Workshop Facilitation", "Code Reviews"]
+    technologies: ["Multimodal Image Embeddings", "LSTM Time-Series", "SMAPE Optimization", "Feature Mining", "Pandas", "Scikit-Learn"]
   }
 ];
