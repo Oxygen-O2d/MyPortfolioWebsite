@@ -176,39 +176,29 @@ html[data-edition="blueprint"] textarea:focus-visible {
    Motion & Transition Flow System
    ========================================================= */
 
-/* Smooth edition arrival after curtain sweeps away */
-@keyframes editionStageEnter {
-  from {
-    opacity: 0.92;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/* Kinetic infinite horizontal ticker */
+@keyframes marqueeScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }
 
-.edition-stage-enter {
-  animation: editionStageEnter 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+.marquee-track {
+  animation: marqueeScroll 34s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
 }
 
 /* Full-viewport architectural curtain wipe for A <-> C rotation */
 @keyframes curtainSweepIn {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
 }
 
 @keyframes curtainSweepOut {
-  from {
-    clip-path: inset(0 0 0 0);
-  }
-  to {
-    clip-path: inset(0 0 0 100%);
-  }
+  from { clip-path: inset(0 0 0 0); }
+  to { clip-path: inset(0 0 0 100%); }
 }
 
 @keyframes curtainLabelIn {
@@ -223,12 +213,8 @@ html[data-edition="blueprint"] textarea:focus-visible {
 }
 
 @keyframes curtainProgressFill {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 
 .edition-curtain {
@@ -269,23 +255,9 @@ html[data-edition="blueprint"] textarea:focus-visible {
   animation: curtainProgressFill 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-/* Smooth scroll-reveal flow for sections */
-.flow-reveal {
-  opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
-}
-
-.flow-reveal.is-revealed {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Smooth category filter re-flow */
-@keyframes filterGridIn {
+@keyframes editionStageEnter {
   from {
-    opacity: 0;
+    opacity: 0.92;
     transform: translateY(10px);
   }
   to {
@@ -294,11 +266,11 @@ html[data-edition="blueprint"] textarea:focus-visible {
   }
 }
 
-.animate-filter-in {
-  animation: filterGridIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+.edition-stage-enter {
+  animation: editionStageEnter 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Drawer & modal entrances */
+/* Modal & drawer entrances */
 @keyframes drawerSlideIn {
   from { transform: translateX(100%); }
   to { transform: translateX(0); }
@@ -307,7 +279,7 @@ html[data-edition="blueprint"] textarea:focus-visible {
 @keyframes bpModalIn {
   from {
     opacity: 0;
-    transform: translateY(16px) scale(0.98);
+    transform: translateY(20px) scale(0.96);
   }
   to {
     opacity: 1;
@@ -325,55 +297,25 @@ html[data-edition="blueprint"] textarea:focus-visible {
 }
 
 .animate-bp-modal-in {
-  animation: bpModalIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: bpModalIn 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .animate-backdrop-in {
   animation: backdropFadeIn 0.22s ease-out forwards;
 }
 
-/* Reading / hero subtle arrival */
-@keyframes heroRise {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-#hero > * {
-  animation: heroRise 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-#hero > *:nth-child(2) {
-  animation-delay: 0.08s;
-}
-
-#hero > *:nth-child(3) {
-  animation-delay: 0.16s;
-}
-
 @media (prefers-reduced-motion: reduce) {
+  .marquee-track,
   .edition-stage-enter,
   .edition-curtain,
   .edition-curtain-enter,
   .edition-curtain-exit,
   .edition-curtain-inner,
   .edition-curtain-progress,
-  .animate-filter-in,
   .animate-drawer-in,
   .animate-bp-modal-in,
-  .animate-backdrop-in,
-  #hero > * {
+  .animate-backdrop-in {
     animation: none !important;
-  }
-  .flow-reveal {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
   }
   html {
     scroll-behavior: auto;

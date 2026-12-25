@@ -1,5 +1,6 @@
 import React from 'react';
 import { skillCategories } from '../../data/skills';
+import { PopOut } from '../../components/motion/PopOut';
 
 export const SkillsSection: React.FC = () => {
   return (
@@ -8,7 +9,7 @@ export const SkillsSection: React.FC = () => {
       className="py-20 sm:py-24 px-5 sm:px-8 max-w-7xl mx-auto border-t border-rule"
     >
       {/* Header */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-12">
+      <PopOut distance={28} scaleFrom={0.95} className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-12">
         <div className="lg:col-span-7">
           <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-vermilion font-semibold mb-3">
             04 / Technical Index
@@ -20,13 +21,16 @@ export const SkillsSection: React.FC = () => {
         <p className="lg:col-span-5 text-sm sm:text-base text-graphite leading-relaxed lg:text-right">
           Structured from daily engineering practice across data transformation, AI pipelines, local retrieval, and systems programming.
         </p>
-      </div>
+      </PopOut>
 
       {/* Swiss Tabular Matrix */}
       <div className="border-t border-rule divide-y divide-rule">
         {skillCategories.map((category, idx) => (
-          <div
+          <PopOut
             key={category.id}
+            delay={Math.min(idx * 0.08, 0.25)}
+            distance={36}
+            scaleFrom={0.93}
             className="py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start"
           >
             {/* Left Category Label */}
@@ -47,7 +51,7 @@ export const SkillsSection: React.FC = () => {
               {category.skills.map((skill) => (
                 <div
                   key={skill.name}
-                  className="py-3.5 first:lg:pt-0 grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-4 items-baseline"
+                  className="py-3.5 first:lg:pt-0 grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-4 items-baseline hover:bg-sheet/70 px-2 -mx-2 transition-colors"
                 >
                   <div className="sm:col-span-5 flex items-baseline justify-between sm:justify-start gap-2">
                     <span className="text-sm font-semibold text-ink">
@@ -71,7 +75,7 @@ export const SkillsSection: React.FC = () => {
                 </div>
               ))}
             </div>
-          </div>
+          </PopOut>
         ))}
       </div>
     </section>

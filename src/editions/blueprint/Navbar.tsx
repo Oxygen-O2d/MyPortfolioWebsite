@@ -5,9 +5,14 @@ import { profileData } from '../../data/profile';
 interface NavbarProps {
   isoWeek: number;
   onSwitchEdition: () => void;
+  onOpenCommandPalette: () => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ isoWeek, onSwitchEdition }) => {
+export const Navbar: React.FC<NavbarProps> = ({
+  isoWeek,
+  onSwitchEdition,
+  onOpenCommandPalette,
+}) => {
   const [open, setOpen] = useState(false);
 
   const links = [
@@ -43,6 +48,16 @@ export const Navbar: React.FC<NavbarProps> = ({ isoWeek, onSwitchEdition }) => {
         </nav>
 
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={onOpenCommandPalette}
+            className="hidden sm:inline-flex items-center px-2.5 py-2 border-2 border-pitch bg-white hover:bg-pitch hover:text-white text-pitch font-mono text-[10px] font-bold uppercase tracking-wider transition-colors"
+            aria-label="Open command palette (Ctrl+K)"
+            title="Quick jump & search (Ctrl+K / ⌘K)"
+          >
+            ⌘K
+          </button>
+
           <button
             type="button"
             onClick={onSwitchEdition}

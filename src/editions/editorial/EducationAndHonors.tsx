@@ -1,6 +1,7 @@
 import React from 'react';
 import { educationData } from '../../data/education';
 import { awardsData } from '../../data/awards';
+import { PopOut } from '../../components/motion/PopOut';
 
 export const EducationAndHonors: React.FC = () => {
   return (
@@ -9,14 +10,14 @@ export const EducationAndHonors: React.FC = () => {
       className="py-20 sm:py-24 px-5 sm:px-8 max-w-7xl mx-auto border-t border-rule"
     >
       {/* Header */}
-      <div className="mb-12">
+      <PopOut distance={28} scaleFrom={0.95} className="mb-12">
         <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-vermilion font-semibold mb-3">
           03 / Credentials
         </div>
         <h2 className="font-editorial text-4xl sm:text-5xl md:text-6xl leading-[0.98] text-ink tracking-tight">
           Education, <span className="italic">Honors</span> &amp; Certifications
         </h2>
-      </div>
+      </PopOut>
 
       {/* 2-Column Split with Center Hairline Rule */}
       <div className="grid grid-cols-1 lg:grid-cols-12 border-t border-rule">
@@ -28,7 +29,7 @@ export const EducationAndHonors: React.FC = () => {
 
           <div className="divide-y divide-rule">
             {educationData.map((edu, idx) => (
-              <div key={idx} className="py-6 first:pt-0 last:pb-0">
+              <PopOut key={idx} delay={idx * 0.08} distance={30} scaleFrom={0.94} className="py-6 first:pt-0 last:pb-0">
                 <div className="flex flex-wrap items-baseline justify-between gap-2 mb-1">
                   <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-muted tabular-nums">
                     {edu.period}
@@ -62,7 +63,7 @@ export const EducationAndHonors: React.FC = () => {
                     </li>
                   ))}
                 </ul>
-              </div>
+              </PopOut>
             ))}
           </div>
         </div>
@@ -75,7 +76,7 @@ export const EducationAndHonors: React.FC = () => {
 
           <div className="divide-y divide-rule">
             {awardsData.map((award, idx) => (
-              <div key={idx} className="py-6 first:pt-0 last:pb-0">
+              <PopOut key={idx} delay={idx * 0.08} distance={30} scaleFrom={0.94} className="py-6 first:pt-0 last:pb-0">
                 <div className="flex flex-wrap items-baseline justify-between gap-2 mb-1">
                   <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-muted">
                     {award.organization}
@@ -105,7 +106,7 @@ export const EducationAndHonors: React.FC = () => {
                     </li>
                   ))}
                 </ul>
-              </div>
+              </PopOut>
             ))}
           </div>
         </div>

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Copy, Check, ArrowUpRight, Mail, Phone } from 'lucide-react';
 import { profileData } from '../../data/profile';
+import { Magnetic, PopOut } from '../../components/motion/PopOut';
 
 export const ContactSection: React.FC = () => {
   const [copied, setCopied] = useState(false);
@@ -50,7 +51,7 @@ export const ContactSection: React.FC = () => {
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
         {/* Left 6 Cols: Editorial Call to Action */}
-        <div className="lg:col-span-6">
+        <PopOut distance={34} scaleFrom={0.93} className="lg:col-span-6">
           <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-vermilion font-semibold mb-4">
             05 / Contact
           </div>
@@ -141,10 +142,10 @@ export const ContactSection: React.FC = () => {
               </dd>
             </div>
           </dl>
-        </div>
+        </PopOut>
 
         {/* Right 6 Cols: Minimal Hairline Form */}
-        <div className="lg:col-span-6 bg-sheet border border-rule p-6 sm:p-8">
+        <PopOut delay={0.1} distance={42} scaleFrom={0.91} tiltIn className="lg:col-span-6 bg-sheet border border-rule p-6 sm:p-8">
           <div className="flex items-center justify-between pb-4 mb-6 border-b border-rule">
             <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink font-semibold">
               Direct Note
@@ -244,15 +245,17 @@ export const ContactSection: React.FC = () => {
               </div>
             )}
 
-            <button
-              type="submit"
-              disabled={formStatus === 'submitting'}
-              className="w-full sm:w-auto px-8 py-3 bg-ink text-paper hover:bg-vermilion disabled:opacity-50 font-mono text-xs uppercase tracking-[0.12em] transition-colors"
-            >
-              {formStatus === 'submitting' ? 'Sending...' : 'Send Message →'}
-            </button>
+            <Magnetic>
+              <button
+                type="submit"
+                disabled={formStatus === 'submitting'}
+                className="w-full sm:w-auto px-8 py-3 bg-ink text-paper hover:bg-vermilion disabled:opacity-50 font-mono text-xs uppercase tracking-[0.12em] transition-colors"
+              >
+                {formStatus === 'submitting' ? 'Sending...' : 'Send Message →'}
+              </button>
+            </Magnetic>
           </form>
-        </div>
+        </PopOut>
       </div>
     </section>
   );

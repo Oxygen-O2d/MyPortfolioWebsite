@@ -1,6 +1,8 @@
 import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
+import { MotionConfig } from 'framer-motion';
 import { PortfolioEdition, resolveInitialEdition } from './utils/weeklyEdition';
-import { useScrollFlow } from './utils/useScrollFlow';
+import { ScrollHUD } from './components/motion/ScrollHUD';
+import { CommandPalette } from './components/motion/CommandPalette';
 
 const loadEditorial = () => import('./editions/editorial/EditorialApp');
 const loadBlueprint = () => import('./editions/blueprint/BlueprintApp');
@@ -38,13 +40,15 @@ export const App: React.FC = () => {
   const [curtainPhase, setCurtainPhase] = useState<CurtainPhase>('idle');
   const [curtainTarget, setCurtainTarget] = useState<PortfolioEdition>(schedule.edition);
   const [flowKey, setFlowKey] = useState(0);
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const [requestedProjectId, setRequestedProjectId] = useState<string | null>(null);
   const timersRef = useRef<number[]>([]);
 
   useEffect(() => {
     applyDocumentEdition(edition);
   }, [edition]);
 
-  // Preload alternate edition in the background for instant curtain hand-off
+  // Preload alternate edition for instant curtain wipe hand-off
   useEffect(() => {
     const id = window.setTimeout(() => {
       if (edition === 'editorial') void loadBlueprint();
@@ -53,15 +57,23 @@ export const App: React.FC = () => {
     return () => window.clearTimeout(id);
   }, [edition]);
 
-  // Clear pending transition timers on unmount
+  // Global Cmd+K / Ctrl+K shortcut for Command Palette
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setPaletteOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
   useEffect(() => {
     return () => {
       timersRef.current.forEach((t) => window.clearTimeout(t));
     };
   }, []);
-
-  // Re-attach scroll-reveal flow whenever edition changes
-  useScrollFlow(`${edition}-${flowKey}`);
 
   const handleSwitchEdition = () => {
     if (curtainPhase !== 'idle') return;
@@ -85,7 +97,6 @@ export const App: React.FC = () => {
       return;
     }
 
-    // Ensure target chunk is loaded before revealing
     const preloadPromise = next === 'blueprint' ? loadBlueprint() : loadEditorial();
     setCurtainTarget(next);
     setCurtainPhase('entering');
@@ -102,6 +113,13 @@ export const App: React.FC = () => {
     }, 340);
 
     timersRef.current.push(swapTimer);
+  };
+
+  const handleOpenProjectFromPalette = (projectId: string) => {
+    setRequestedProjectId(projectId);
+    requestAnimationFrame(() => {
+      document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' });
+    });
   };
 
   const targetMeta =
@@ -122,7 +140,9 @@ export const App: React.FC = () => {
         };
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
+      <ScrollHUD edition={edition} />
+
       <Suspense
         fallback={
           <div
@@ -138,12 +158,33 @@ export const App: React.FC = () => {
       >
         <div key={`${edition}-${flowKey}`} className="edition-stage-enter">
           {edition === 'editorial' ? (
-            <EditorialApp isoWeek={schedule.isoWeek} onSwitchEdition={handleSwitchEdition} />
+            <EditorialApp
+              isoWeek={schedule.isoWeek}
+              onSwitchEdition={handleSwitchEdition}
+              onOpenCommandPalette={() => setPaletteOpen(true)}
+              requestedProjectId={requestedProjectId}
+              onClearRequestedProject={() => setRequestedProjectId(null)}
+            />
           ) : (
-            <BlueprintApp isoWeek={schedule.isoWeek} onSwitchEdition={handleSwitchEdition} />
+            <BlueprintApp
+              isoWeek={schedule.isoWeek}
+              onSwitchEdition={handleSwitchEdition}
+              onOpenCommandPalette={() => setPaletteOpen(true)}
+              requestedProjectId={requestedProjectId}
+              onClearRequestedProject={() => setRequestedProjectId(null)}
+            />
           )}
         </div>
       </Suspense>
+
+      <CommandPalette
+        open={paletteOpen}
+        onClose={() => setPaletteOpen(false)}
+        edition={edition}
+        isoWeek={schedule.isoWeek}
+        onSwitchEdition={handleSwitchEdition}
+        onOpenProject={handleOpenProjectFromPalette}
+      />
 
       {/* Architectural Wipe Curtain for Edition Rotation */}
       {curtainPhase !== 'idle' && (
@@ -180,7 +221,7 @@ export const App: React.FC = () => {
           </div>
         </div>
       )}
-    </>
+    </MotionConfig>
   );
 };
 

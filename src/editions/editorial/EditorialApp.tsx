@@ -7,13 +7,23 @@ import { EducationAndHonors } from './EducationAndHonors';
 import { SkillsSection } from './SkillsSection';
 import { ContactSection } from './ContactSection';
 import { Footer } from './Footer';
+import { KineticMarquee } from '../../components/motion/KineticMarquee';
 
 export interface EditionViewProps {
   isoWeek: number;
   onSwitchEdition: () => void;
+  onOpenCommandPalette: () => void;
+  requestedProjectId: string | null;
+  onClearRequestedProject: () => void;
 }
 
-export const EditorialApp: React.FC<EditionViewProps> = ({ isoWeek, onSwitchEdition }) => {
+export const EditorialApp: React.FC<EditionViewProps> = ({
+  isoWeek,
+  onSwitchEdition,
+  onOpenCommandPalette,
+  requestedProjectId,
+  onClearRequestedProject,
+}) => {
   const [theme, setTheme] = useState<'paper' | 'ink'>('paper');
 
   useEffect(() => {
@@ -39,10 +49,15 @@ export const EditorialApp: React.FC<EditionViewProps> = ({ isoWeek, onSwitchEdit
         onToggleTheme={() => setTheme((prev) => (prev === 'paper' ? 'ink' : 'paper'))}
         isoWeek={isoWeek}
         onSwitchEdition={onSwitchEdition}
+        onOpenCommandPalette={onOpenCommandPalette}
       />
       <main id="main-content">
         <Hero />
-        <FeaturedWork />
+        <KineticMarquee edition="editorial" />
+        <FeaturedWork
+          requestedProjectId={requestedProjectId}
+          onClearRequestedProject={onClearRequestedProject}
+        />
         <ExperienceSection />
         <EducationAndHonors />
         <SkillsSection />

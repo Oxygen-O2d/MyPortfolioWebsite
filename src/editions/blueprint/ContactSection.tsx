@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Copy, Check, ArrowUpRight } from 'lucide-react';
 import { profileData } from '../../data/profile';
+import { PopOut } from '../../components/motion/PopOut';
 
 export const ContactSection: React.FC = () => {
   const [copied, setCopied] = useState(false);
@@ -33,6 +34,7 @@ export const ContactSection: React.FC = () => {
 
   return (
     <section id="contact" className="py-16 px-4 sm:px-8 max-w-7xl mx-auto">
+      <PopOut distance={44} scaleFrom={0.92} tiltIn>
       <div className="grid grid-cols-1 lg:grid-cols-2 border-2 border-pitch bp-shadow overflow-hidden">
         {/* Bold Cobalt Poster Left */}
         <div className="bg-cobalt text-white p-8 sm:p-10 lg:border-r-2 border-b-2 lg:border-b-0 border-pitch flex flex-col justify-between">
@@ -110,6 +112,7 @@ export const ContactSection: React.FC = () => {
           </button>
         </form>
       </div>
+      </PopOut>
     </section>
   );
 };

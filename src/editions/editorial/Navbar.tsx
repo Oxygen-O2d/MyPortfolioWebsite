@@ -7,9 +7,16 @@ interface NavbarProps {
   onToggleTheme: () => void;
   isoWeek: number;
   onSwitchEdition: () => void;
+  onOpenCommandPalette: () => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ theme, onToggleTheme, isoWeek, onSwitchEdition }) => {
+export const Navbar: React.FC<NavbarProps> = ({
+  theme,
+  onToggleTheme,
+  isoWeek,
+  onSwitchEdition,
+  onOpenCommandPalette,
+}) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -75,7 +82,17 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, onToggleTheme, isoWeek, o
           </nav>
 
           {/* Right Utility Strip */}
-          <div className="flex items-center gap-2 sm:gap-2.5">
+          <div className="flex items-center gap-2 sm:gap-2">
+            <button
+              type="button"
+              onClick={onOpenCommandPalette}
+              className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 border border-rule hover:border-ink text-[10px] font-mono uppercase tracking-[0.1em] text-graphite hover:text-ink transition-colors"
+              aria-label="Open command palette (Ctrl+K)"
+              title="Quick jump & search (Ctrl+K / ⌘K)"
+            >
+              <span>⌘K</span>
+            </button>
+
             <button
               type="button"
               onClick={onSwitchEdition}
