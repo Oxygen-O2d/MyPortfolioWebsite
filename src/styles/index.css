@@ -2,91 +2,380 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
+/* =========================================================
+   Edition A: Warm Paper Swiss Editorial (Default Even Weeks)
+   ========================================================= */
+:root,
+html[data-edition="editorial"] {
+  color-scheme: light;
+  --bg: #F6F4EF;
+  --surface: #FFFFFF;
+  --surface-alt: #ECE8DF;
+  --ink: #141413;
+  --ink-secondary: #45433E;
+  --ink-muted: #68645C;
+  --rule: #D9D4C9;
+  --rule-strong: #141413;
+  --accent: #C8431A;
+  --accent-hover: #A63412;
+  --accent-tint: rgba(200, 67, 26, 0.08);
+  --status: #1F6B48;
+  --status-tint: rgba(31, 107, 72, 0.09);
+  --selection-bg: #141413;
+  --selection-ink: #F6F4EF;
+}
+
+html[data-edition="editorial"][data-theme="ink"] {
   color-scheme: dark;
+  --bg: #131210;
+  --surface: #1B1916;
+  --surface-alt: #24211D;
+  --ink: #F1EDE4;
+  --ink-secondary: #C5BFAF;
+  --ink-muted: #989285;
+  --rule: #322E28;
+  --rule-strong: #F1EDE4;
+  --accent: #E2633B;
+  --accent-hover: #F07B55;
+  --accent-tint: rgba(226, 99, 59, 0.14);
+  --status: #5BB98C;
+  --status-tint: rgba(91, 185, 140, 0.14);
+  --selection-bg: #E2633B;
+  --selection-ink: #131210;
+}
+
+/* =========================================================
+   Edition C: Technical Blueprint Studio (Odd Weeks)
+   ========================================================= */
+html[data-edition="blueprint"] {
+  color-scheme: light;
+  --bg: #EBF0F4;
+  --ink: #0D1117;
+  --selection-bg: #1446D6;
+  --selection-ink: #FFFFFF;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 4.5rem;
 }
 
 body {
   margin: 0;
-  background-color: #08090d;
-  color: #f1f5f9;
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
-  selection-background-color: #10b981;
-  selection-color: #000000;
 }
 
-/* Subtle Apple HIG Ambient Dot Pattern */
-.bg-grid-pattern {
+::selection {
+  background-color: var(--selection-bg);
+  color: var(--selection-ink);
+}
+
+/* Editorial utilities */
+.font-editorial {
+  font-family: "Instrument Serif", Georgia, "Times New Roman", serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Blueprint utilities */
+.bp-grid {
+  background-color: #EBF0F4;
+  background-image:
+    linear-gradient(to right, rgba(20, 70, 214, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 70, 214, 0.08) 1px, transparent 1px);
   background-size: 32px 32px;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
 }
 
-/* Restrained Glassmorphism */
-.glass-panel {
-  background: rgba(17, 20, 28, 0.75);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+.bp-shadow {
+  box-shadow: 4px 4px 0 0 #0D1117;
 }
 
-.glass-panel-hover {
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+.bp-shadow-sm {
+  box-shadow: 3px 3px 0 0 #0D1117;
 }
 
-.glass-panel-hover:hover {
-  background: rgba(23, 27, 38, 0.85);
-  border-color: rgba(255, 255, 255, 0.16);
-  transform: translateY(-2px);
-  box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.5), 0 0 20px -8px rgba(16, 185, 129, 0.15);
+.bp-shadow-cobalt {
+  box-shadow: 4px 4px 0 0 #1446D6;
 }
 
-/* Custom High Contrast Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
+.bp-press {
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
 }
 
-::-webkit-scrollbar-track {
-  background: #090a0f;
+.bp-press:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 0 #0D1117;
 }
 
-::-webkit-scrollbar-thumb {
-  background: #272a38;
-  border-radius: 9999px;
-  border: 2px solid #090a0f;
+.bp-press:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 0 #0D1117;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #3b4055;
+/* Scrollbar styling per edition */
+html[data-edition="editorial"]::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
 }
 
-/* High Contrast Focus States for Accessibility */
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-textarea:focus-visible {
-  outline: 2px solid #10b981;
+html[data-edition="editorial"]::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+html[data-edition="editorial"]::-webkit-scrollbar-thumb {
+  background: var(--rule);
+  border: 2px solid var(--bg);
+}
+
+html[data-edition="editorial"]::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-muted);
+}
+
+html[data-edition="blueprint"]::-webkit-scrollbar {
+  width: 10px;
+}
+
+html[data-edition="blueprint"]::-webkit-scrollbar-track {
+  background: #EBF0F4;
+  border-left: 2px solid #0D1117;
+}
+
+html[data-edition="blueprint"]::-webkit-scrollbar-thumb {
+  background: #0D1117;
+}
+
+html[data-edition="blueprint"]::-webkit-scrollbar-thumb:hover {
+  background: #1446D6;
+}
+
+/* Focus outlines per edition */
+html[data-edition="editorial"] a:focus-visible,
+html[data-edition="editorial"] button:focus-visible,
+html[data-edition="editorial"] input:focus-visible,
+html[data-edition="editorial"] textarea:focus-visible {
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
-/* Badge Styling */
-.badge-tech {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  color: #cbd5e1;
-  font-family: "SF Mono", "JetBrains Mono", monospace;
-  font-size: 0.75rem;
-  letter-spacing: -0.01em;
+html[data-edition="blueprint"] a:focus-visible,
+html[data-edition="blueprint"] button:focus-visible,
+html[data-edition="blueprint"] input:focus-visible,
+html[data-edition="blueprint"] textarea:focus-visible {
+  outline: 3px solid #1446D6;
+  outline-offset: 2px;
 }
 
-.badge-tech:hover {
-  border-color: rgba(16, 185, 129, 0.3);
-  color: #f8fafc;
+/* =========================================================
+   Motion & Transition Flow System
+   ========================================================= */
+
+/* Smooth edition arrival after curtain sweeps away */
+@keyframes editionStageEnter {
+  from {
+    opacity: 0.92;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.edition-stage-enter {
+  animation: editionStageEnter 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Full-viewport architectural curtain wipe for A <-> C rotation */
+@keyframes curtainSweepIn {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes curtainSweepOut {
+  from {
+    clip-path: inset(0 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 100%);
+  }
+}
+
+@keyframes curtainLabelIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes curtainProgressFill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.edition-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  border-left: 6px solid transparent;
+  pointer-events: all;
+  will-change: clip-path;
+}
+
+.edition-curtain-enter {
+  animation: curtainSweepIn 0.34s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+.edition-curtain-exit {
+  animation: curtainSweepOut 0.44s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+.edition-curtain-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  animation: curtainLabelIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) 0.06s both;
+}
+
+.edition-curtain-progress {
+  display: block;
+  width: 140px;
+  height: 2px;
+  background-color: currentColor;
+  transform-origin: left center;
+  animation: curtainProgressFill 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Smooth scroll-reveal flow for sections */
+.flow-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.flow-reveal.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Smooth category filter re-flow */
+@keyframes filterGridIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-filter-in {
+  animation: filterGridIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Drawer & modal entrances */
+@keyframes drawerSlideIn {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes bpModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes backdropFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-drawer-in {
+  animation: drawerSlideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-bp-modal-in {
+  animation: bpModalIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-backdrop-in {
+  animation: backdropFadeIn 0.22s ease-out forwards;
+}
+
+/* Reading / hero subtle arrival */
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#hero > * {
+  animation: heroRise 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+#hero > *:nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+#hero > *:nth-child(3) {
+  animation-delay: 0.16s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edition-stage-enter,
+  .edition-curtain,
+  .edition-curtain-enter,
+  .edition-curtain-exit,
+  .edition-curtain-inner,
+  .edition-curtain-progress,
+  .animate-filter-in,
+  .animate-drawer-in,
+  .animate-bp-modal-in,
+  .animate-backdrop-in,
+  #hero > * {
+    animation: none !important;
+  }
+  .flow-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
 }

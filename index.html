@@ -1,56 +1,88 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth dark">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  
+
   <!-- Primary Meta Tags -->
-  <title>Pratham Tailor — AI / ML Systems Engineer Portfolio</title>
-  <meta name="title" content="Pratham Tailor — AI / ML Systems Engineer Portfolio" />
-  <meta name="description" content="Portfolio of Pratham Tailor: AI/ML Systems Engineer specializing in zero-latency client-side RAG architectures, multi-stage deep learning forensics, and production computer vision pipelines." />
-  <meta name="keywords" content="Pratham Tailor, AI Engineer, ML Engineer, RAG, Chrome Extension MV3, Deep Learning Forensics, Computer Vision, YOLOv8, PyTorch, Cryptography" />
+  <title>Pratham Tailor — AI Pipelines, Data Transformation &amp; Systems Engineering</title>
+  <meta name="title" content="Pratham Tailor — AI Pipelines, Data Transformation &amp; Systems Engineering" />
+  <meta name="description" content="Portfolio of Pratham Tailor: AI &amp; Data Transformation Intern at Forestallers, B.E. CS (9.48 CGPA, Rank 3), building LocalPDFRAG, hybrid RAG pipelines, data transformation workflows, and computer vision systems." />
+  <meta name="keywords" content="Pratham Tailor, Forestallers, AI Pipelines, Data Manipulation, Data Transformation, LocalPDFRAG, RAG, LanceDB, FastAPI, PyTorch, YOLOv8, Computer Vision" />
   <meta name="author" content="Pratham Tailor" />
-  <meta name="theme-color" content="#08090d" />
+  <meta name="theme-color" content="#F6F4EF" />
   <link rel="canonical" href="https://oxygen-o2d.github.io/MyPortfolioWebsite/" />
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="apple-touch-icon" href="./favicon.svg" />
 
-  <!-- OpenGraph / Facebook / LinkedIn / Discord -->
+  <!-- OpenGraph / LinkedIn / Discord -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://oxygen-o2d.github.io/MyPortfolioWebsite/" />
-  <meta property="og:title" content="Pratham Tailor — AI / ML Systems Engineer Portfolio" />
-  <meta property="og:description" content="Production architectural case studies: In-Browser Manifest V3 RAG, Spatial-Temporal Deepfake Forensics, and Real-Time YOLOv8 Vision Systems." />
+  <meta property="og:title" content="Pratham Tailor — AI Pipelines, Data Transformation &amp; Systems Engineering" />
+  <meta property="og:description" content="Intern at Forestallers building AI pipelines &amp; data transformation. Architectural case studies: LocalPDFRAG, PDF RAG Copilot v2.0, AIForensics, ALPR &amp; Cryptography." />
   <meta property="og:image" content="./og-image.svg" />
   <meta property="og:site_name" content="Pratham Tailor Portfolio" />
 
   <!-- Twitter / X -->
   <meta property="twitter:card" content="summary_large_image" />
   <meta property="twitter:url" content="https://oxygen-o2d.github.io/MyPortfolioWebsite/" />
-  <meta property="twitter:title" content="Pratham Tailor — AI / ML Systems Engineer Portfolio" />
-  <meta property="twitter:description" content="Production architectural case studies: In-Browser Manifest V3 RAG, Spatial-Temporal Deepfake Forensics, and Real-Time YOLOv8 Vision Systems." />
+  <meta property="twitter:title" content="Pratham Tailor — AI Pipelines, Data Transformation &amp; Systems Engineering" />
+  <meta property="twitter:description" content="Intern at Forestallers building AI pipelines &amp; data transformation. Architectural case studies: LocalPDFRAG, PDF RAG Copilot v2.0, AIForensics, ALPR &amp; Cryptography." />
   <meta property="twitter:image" content="./og-image.svg" />
 
-  <!-- Typography Optimization -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Weekly Edition Pre-Paint Resolver (zero theme flash) -->
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var override = (params.get('edition') || '').toLowerCase();
+        var edition;
+        if (override === 'editorial' || override === 'blueprint') {
+          edition = override;
+        } else {
+          var epoch = Date.UTC(2025, 0, 6, 0, 0, 0, 0);
+          var weekIdx = Math.floor((Date.now() - epoch) / 604800000);
+          edition = (((weekIdx % 2) + 2) % 2 === 0) ? 'editorial' : 'blueprint';
+        }
+        document.documentElement.setAttribute('data-edition', edition);
+        if (edition === 'editorial') {
+          var savedTheme = window.localStorage.getItem('pt-portfolio-theme');
+          if (savedTheme === 'ink') {
+            document.documentElement.setAttribute('data-theme', 'ink');
+          }
+        }
+      } catch (e) {
+        document.documentElement.setAttribute('data-edition', 'editorial');
+      }
+    })();
+  </script>
 
-  <!-- JSON-LD Structured Data for Google Rich Search -->
+  <!-- Typography for Both Weekly Editions -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- JSON-LD Structured Data -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Pratham Tailor",
     "url": "https://oxygen-o2d.github.io/MyPortfolioWebsite/",
-    "jobTitle": "AI / ML Systems Engineer",
+    "jobTitle": "AI & Data Transformation Intern",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Forestallers"
+    },
     "knowsAbout": [
-      "Retrieval-Augmented Generation",
+      "AI Pipelines",
+      "Data Manipulation",
+      "Data Transformation",
+      "Hybrid Retrieval-Augmented Generation",
       "Computer Vision",
-      "Deep Learning",
-      "Neural Forensics",
-      "Client-Side Architecture",
+      "Deep Learning Forensics",
       "Applied Cryptography"
     ],
     "sameAs": [
@@ -60,7 +92,7 @@
   }
   </script>
 </head>
-<body class="bg-[#08090d] text-slate-100 antialiased selection:bg-emerald-500 selection:text-black">
+<body>
   <div id="root"></div>
   <script type="module" src="/src/main.tsx"></script>
 </body>

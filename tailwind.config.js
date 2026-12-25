@@ -4,51 +4,37 @@ export default {
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
-  darkMode: 'class',
   theme: {
     extend: {
       colors: {
-        background: '#090a0f',
-        surface: {
-          50: '#1e2230',
-          100: '#161922',
-          200: '#11131a',
-          DEFAULT: '#0d0f14',
-        },
-        accent: {
-          DEFAULT: '#10b981', // Emerald glow
-          hover: '#059669',
-          light: '#34d399',
-          cyan: '#06b6d4',
-        },
-        border: 'rgba(255, 255, 255, 0.08)',
-        subtle: 'rgba(255, 255, 255, 0.04)',
+        // Design A — Warm Paper Swiss Editorial
+        paper: 'var(--bg)',
+        sheet: 'var(--surface)',
+        linen: 'var(--surface-alt)',
+        ink: 'var(--ink)',
+        graphite: 'var(--ink-secondary)',
+        muted: 'var(--ink-muted)',
+        rule: 'var(--rule)',
+        'rule-strong': 'var(--rule-strong)',
+        vermilion: 'var(--accent)',
+        'vermilion-dark': 'var(--accent-hover)',
+        'vermilion-tint': 'var(--accent-tint)',
+        forest: 'var(--status)',
+        'forest-tint': 'var(--status-tint)',
+        // Design C — Technical Blueprint Studio
+        blueprint: '#EBF0F4',
+        pitch: '#0D1117',
+        cobalt: '#1446D6',
+        'cobalt-dark': '#0F36A8',
+        mint: '#0B8A5A',
       },
       fontFamily: {
-        sans: [
-          'SF Pro Display',
-          '-apple-system',
-          'BlinkMacSystemFont',
-          'Inter',
-          'system-ui',
-          'sans-serif',
-        ],
-        mono: [
-          'SF Mono',
-          'JetBrains Mono',
-          'Fira Code',
-          'monospace',
-        ],
-      },
-      boxShadow: {
-        'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.37)',
-        'glow': '0 0 25px -5px rgba(16, 185, 129, 0.25)',
-        'glow-cyan': '0 0 25px -5px rgba(6, 182, 212, 0.25)',
-      },
-      backdropBlur: {
-        'xs': '2px',
+        serif: ['"Instrument Serif"', 'Georgia', '"Times New Roman"', 'serif'],
+        display: ['"Space Grotesk"', '"Inter"', 'system-ui', 'sans-serif'],
+        sans: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif'],
+        mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
     },
   },
   plugins: [],
-}
+};

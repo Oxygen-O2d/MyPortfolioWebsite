@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#F6F4EF"/>
+  <rect x="44" y="44" width="1112" height="542" fill="none" stroke="#141413" stroke-width="1.5"/>
+  <line x1="44" y1="128" x2="1156" y2="128" stroke="#D9D4C9" stroke-width="1"/>
+  <line x1="44" y1="452" x2="1156" y2="452" stroke="#D9D4C9" stroke-width="1"/>
+
+  <circle cx="88" cy="86" r="6" fill="#1F6B48"/>
+  <text x="106" y="91" font-family="'IBM Plex Mono', monospace" font-size="15" font-weight="500" fill="#45433E" letter-spacing="1.5">INTERN @ FORESTALLERS · AI PIPELINES &amp; DATA TRANSFORMATION</text>
+  <text x="1112" y="91" font-family="'IBM Plex Mono', monospace" font-size="15" fill="#68645C" text-anchor="end">PORTFOLIO — 2026</text>
+
+  <text x="80" y="270" font-family="Georgia, 'Times New Roman', serif" font-size="112" fill="#141413" letter-spacing="-2">Pratham <tspan font-style="italic" fill="#C8431A">Tailor</tspan></text>
+  <text x="84" y="346" font-family="'Inter', sans-serif" font-size="28" font-weight="400" fill="#45433E">AI Pipelines, Data Transformation, Offline-First RAG &amp; Computer Vision.</text>
+  <text x="84" y="392" font-family="'IBM Plex Mono', monospace" font-size="16" fill="#68645C">LocalPDFRAG · PDF RAG Copilot v2.0 · AIForensics · ALPR · Cryptography</text>
+
+  <text x="84" y="502" font-family="'IBM Plex Mono', monospace" font-size="13" fill="#68645C" letter-spacing="1">ACADEMICS</text>
+  <text x="84" y="538" font-family="Georgia, serif" font-size="32" fill="#141413">9.48 CGPA · Rank 3</text>
+
+  <line x1="420" y1="452" x2="420" y2="586" stroke="#D9D4C9" stroke-width="1"/>
+  <text x="456" y="502" font-family="'IBM Plex Mono', monospace" font-size="13" fill="#68645C" letter-spacing="1">CURRENT ROLE</text>
+  <text x="456" y="538" font-family="Georgia, serif" font-size="32" fill="#141413">Intern @ Forestallers</text>
+
+  <line x1="800" y1="452" x2="800" y2="586" stroke="#D9D4C9" stroke-width="1"/>
+  <text x="836" y="502" font-family="'IBM Plex Mono', monospace" font-size="13" fill="#68645C" letter-spacing="1">CASE STUDIES</text>
+  <text x="836" y="538" font-family="Georgia, serif" font-size="32" fill="#C8431A">05 Shipped Systems</text>
+</svg>

@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "edition": "node scripts/weekly-edition.mjs",
+    "edition:apply": "node scripts/weekly-edition.mjs --apply",
     "build": "tsc && vite build",
     "preview": "vite preview"
   },

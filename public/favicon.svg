@@ -1,11 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <defs>
-    <linearGradient id="ptGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#10b981"/>
-      <stop offset="100%" stop-color="#06b6d4"/>
-    </linearGradient>
-  </defs>
-  <rect width="32" height="32" rx="8" fill="#090a0f"/>
-  <rect x="1" y="1" width="30" height="30" rx="7" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
-  <text x="16" y="21" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif" font-size="13" font-weight="800" fill="url(#ptGrad)" text-anchor="middle" letter-spacing="-0.5">PT</text>
+  <rect width="32" height="32" fill="#F6F4EF"/>
+  <rect x="0.75" y="0.75" width="30.5" height="30.5" fill="none" stroke="#141413" stroke-width="1.5"/>
+  <text x="15.5" y="22" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-style="italic" fill="#141413" text-anchor="middle">PT</text>
+  <rect x="24" y="6" width="4" height="4" fill="#C8431A"/>
 </svg>

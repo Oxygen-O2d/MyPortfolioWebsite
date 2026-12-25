@@ -17,31 +17,56 @@ export interface SystemDesignFlow {
   tech: string;
 }
 
+export interface FeatureGroup {
+  group: string;
+  items: {
+    name: string;
+    detail: string;
+  }[];
+}
+
+export interface StackLayer {
+  layer: string;
+  technologies: string;
+}
+
 export interface CaseStudy {
   problemStatement: string;
   systemArchitecture: {
     overview: string;
     flow: SystemDesignFlow[];
   };
+  featureGroups?: FeatureGroup[];
+  stackLayers?: StackLayer[];
   technicalTradeoffs: TechnicalTradeoff[];
   bottlenecksSolved: string[];
   measurableOutcomes: Metric[];
   liveProof: {
-    githubUrl: string;
+    githubUrl?: string;
     liveUrl?: string;
     demoUrl?: string;
+    statusNote?: string;
   };
 }
 
+export type ProjectCategory =
+  | 'LLM & Edge RAG'
+  | 'Computer Vision'
+  | 'Deep Learning & Forensics'
+  | 'Security & Systems';
+
 export interface Project {
   id: string;
+  index: string;
   title: string;
   shortTagline: string;
-  category: 'LLM & Edge RAG' | 'Computer Vision' | 'Deep Learning & Forensics' | 'Security & Systems' | 'Machine Learning & Optimization';
+  category: ProjectCategory;
+  year: string;
+  platform: string;
   summary: string;
   keyMetrics: Metric[];
   techStack: string[];
-  githubUrl: string;
+  githubUrl?: string;
   liveUrl?: string;
   demoUrl?: string;
   isFlagship?: boolean;
@@ -52,9 +77,10 @@ export interface ExperienceItem {
   id: string;
   role: string;
   organization: string;
-  type: 'Leadership' | 'Engineering' | 'Open Source' | 'Research';
+  type: 'Internship' | 'Leadership' | 'Engineering' | 'Open Source' | 'Research';
   period: string;
   location: string;
+  current?: boolean;
   description: string[];
   technologies: string[];
   link?: string;
@@ -80,6 +106,7 @@ export interface AwardItem {
 }
 
 export interface SkillCategory {
+  id: string;
   title: string;
   description: string;
   skills: {
@@ -91,7 +118,14 @@ export interface SkillCategory {
 
 export interface ProfileData {
   name: string;
+  firstName: string;
+  lastName: string;
   title: string;
+  currentRole: {
+    title: string;
+    company: string;
+    focus: string;
+  };
   engineeringFocus: string;
   shortBio: string;
   bioDetails: string[];
@@ -104,5 +138,5 @@ export interface ProfileData {
     resume: string;
     email: string;
   };
-  stats: Metric[];
+  ledger: { label: string; value: string; accent?: boolean }[];
 }

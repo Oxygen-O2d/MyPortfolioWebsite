@@ -2,6 +2,21 @@ import { ExperienceItem } from '../types';
 
 export const experienceData: ExperienceItem[] = [
   {
+    id: "forestallers-intern",
+    role: "AI & Data Transformation Intern",
+    organization: "Forestallers",
+    type: "Internship",
+    period: "Present",
+    location: "India",
+    current: true,
+    description: [
+      "Building and maintaining end-to-end AI pipelines tailored for structured enterprise workflows and automation.",
+      "Designing reliable data manipulation and transformation steps to clean, normalize, reshape, and validate multi-source datasets before downstream consumption.",
+      "Collaborating with engineers to integrate model outputs cleanly into transformation stages with consistent schemas and reproducible execution."
+    ],
+    technologies: ["AI Pipelines", "Data Manipulation", "Data Transformation", "Python", "SQL", "ETL Workflows"]
+  },
+  {
     id: "gdg-tech-head-aiml",
     role: "Tech Head & AI/ML Co-Head",
     organization: "Google Developer Groups (GDG) On Campus",
@@ -9,11 +24,11 @@ export const experienceData: ExperienceItem[] = [
     period: "2025 — 2026",
     location: "Surat, India",
     description: [
-      "Steered dual technical leadership responsibilities across the developer student organization, coordinating events, hackathons, and technical roadmaps.",
-      "Mentored and guided technical leads to architect and deliver high-impact workshops on embeddings, large language models, and practical AI applications.",
-      "Conducted interactive technical Q&A sessions, resolving algorithmic bottlenecks and guiding students through applied machine learning implementations."
+      "Managed dual leadership responsibilities coordinating technical seminars, mentoring team leads, and driving AI/ML learning roadmaps across campus.",
+      "Oversaw AI/ML seminars focused on embeddings, model architectures, and practical applied workflows with clear technical explanations.",
+      "Resolved student technical queries and guided heads underneath to deliver high-quality hands-on sessions."
     ],
-    technologies: ["AI/ML Leadership", "Neural Embeddings", "System Design", "Technical Mentorship", "Community Building"]
+    technologies: ["AI/ML Leadership", "Embeddings", "Model Architectures", "Technical Mentorship", "Seminars"]
   },
   {
     id: "gdg-web-dev-head",
@@ -23,38 +38,24 @@ export const experienceData: ExperienceItem[] = [
     period: "2024 — 2025",
     location: "Surat, India",
     description: [
-      "Organized and led hands-on technical seminars on modern frontend engineering, component architectures, and responsive web design.",
-      "Structured interactive coding bootcamps for engineering freshers teaching core JavaScript, HTML5/CSS3 semantics, and modern tooling.",
-      "Empowered 100+ junior developers to ship their first web applications and navigate career pathways in software engineering."
+      "Conducted multiple campus seminars to broaden student exposure to modern web technologies and software engineering practices.",
+      "Organized regular hands-on sessions teaching HTML, CSS, and JavaScript fundamentals to incoming engineering cohorts.",
+      "Guided students in exploring diverse career paths and building foundational web applications."
     ],
-    technologies: ["JavaScript (ES6+)", "Web Architectures", "HTML5/CSS3", "Git & GitHub", "Workshop Facilitation"]
-  },
-  {
-    id: "open-source-engineer",
-    role: "AI & Systems Open-Source Engineer",
-    organization: "Independent Open Source Projects",
-    type: "Open Source",
-    period: "2024 — Present",
-    location: "Remote",
-    description: [
-      "Engineered PDF RAG Copilot v2.0, designing a browser-native retrieval engine eliminating server infrastructure and heavy WebAssembly to satisfy strict Chrome Manifest V3 CSP (<8ms latency).",
-      "Architected AIForensics, a 3-stage deepfake detection pipeline (PyTorch, Xception, Steganalysis Rich Models, Bi-LSTM) benchmarked against FaceForensics++ (94.7% AUC).",
-      "Built Autonomous Indian ALPR utilizing fine-tuned YOLOv8, OpenCV CLAHE morphology, and EasyOCR achieving 91.2% character accuracy under harsh lighting."
-    ],
-    technologies: ["PyTorch", "Python", "JavaScript (MV3)", "OpenCV", "YOLOv8", "AES/RSA Cryptography", "IndexedDB"]
+    technologies: ["JavaScript", "HTML5 & CSS3", "Web Engineering", "Git & GitHub", "Workshop Facilitation"]
   },
   {
     id: "amazon-ml-competitor",
-    role: "Machine Learning Researcher & Hackathon Finalist",
-    organization: "Amazon ML Hackathon & Code Unnati Specialization",
+    role: "ML Competitor & Researcher",
+    organization: "Amazon ML Hackathon · Code Unnati",
     type: "Research",
     period: "2024 — 2025",
     location: "India",
     description: [
-      "Secured 599th rank out of ~2,000 competing engineering teams across India in the Amazon ML Hackathon, engineering multimodal price prediction using catalog image embeddings.",
-      "Optimized model convergence using Symmetric Mean Absolute Percentage Error (SMAPE) loss functions under tight deadline constraints.",
-      "Developed LSTM-based Air Quality Index (AQI) forecasting models and student performance analytical clustering systems."
+      "Secured 599th rank out of ~2,000 teams nationwide in the Amazon ML Hackathon by building a price prediction model using extracted image embeddings.",
+      "Evaluated and tuned model accuracy using Symmetric Mean Absolute Percentage Error (SMAPE) under competitive deadline constraints.",
+      "Built an LSTM-based Air Quality Index (AQI) forecasting model and a student performance analytics & factor mining pipeline under the Code Unnati Specialization."
     ],
-    technologies: ["Multimodal Image Embeddings", "LSTM Time-Series", "SMAPE Optimization", "Feature Mining", "Pandas", "Scikit-Learn"]
+    technologies: ["Image Embeddings", "LSTM", "SMAPE", "Data Cleaning", "Visualization", "Scikit-Learn"]
   }
 ];
