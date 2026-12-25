@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { profileData } from '../../data/profile';
 
@@ -14,6 +15,15 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenCommandPalette,
 }) => {
   const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open]);
 
   const links = [
     { label: 'SYSTEMS', href: '#work' },
@@ -83,36 +93,71 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={() => setOpen((v) => !v)}
             className="md:hidden p-2 border-2 border-pitch bg-white text-pitch"
             aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
           >
-            {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={open ? 'close' : 'menu'}
+                initial={{ rotate: -90, opacity: 0 }}
+                animate={{ rotate: 0, opacity: 1 }}
+                exit={{ rotate: 90, opacity: 0 }}
+                transition={{ duration: 0.16, ease: 'easeOut' }}
+                className="flex items-center justify-center"
+              >
+                {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              </motion.span>
+            </AnimatePresence>
           </button>
         </div>
       </div>
 
-      {open && (
-        <div className="md:hidden bg-white border-t-2 border-pitch px-4 py-4 space-y-2">
-          {links.map((l) => (
-            <a
-              key={l.label}
-              href={l.href}
-              onClick={() => setOpen(false)}
-              className="block py-2 font-mono text-xs font-bold text-pitch border-b border-pitch/20"
-            >
-              {l.label}
-            </a>
-          ))}
-          <button
-            type="button"
-            onClick={() => {
-              setOpen(false);
-              onSwitchEdition();
-            }}
-            className="w-full py-2 mt-2 border-2 border-pitch bg-blueprint font-mono text-xs font-bold uppercase text-pitch"
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div
+            key="blueprint-mobile-menu"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className="md:hidden overflow-hidden bg-white border-t-2 border-pitch"
           >
-            W{String(isoWeek).padStart(2, '0')} · Switch to Editorial ⇄
-          </button>
-        </div>
-      )}
+            <div className="px-4 py-4 space-y-2">
+              {links.map((l, idx) => (
+                <motion.a
+                  key={l.label}
+                  href={l.href}
+                  initial={{ opacity: 0, x: -10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -6 }}
+                  transition={{
+                    duration: 0.2,
+                    delay: idx * 0.035,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  onClick={() => setOpen(false)}
+                  className="block py-2 font-mono text-xs font-bold text-pitch border-b border-pitch/20"
+                >
+                  {l.label}
+                </motion.a>
+              ))}
+              <motion.button
+                type="button"
+                initial={{ opacity: 0, y: -6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.2, delay: links.length * 0.035 }}
+                onClick={() => {
+                  setOpen(false);
+                  onSwitchEdition();
+                }}
+                className="w-full py-2 mt-2 border-2 border-pitch bg-blueprint font-mono text-xs font-bold uppercase text-pitch"
+              >
+                W{String(isoWeek).padStart(2, '0')} · Switch to Editorial ⇄
+              </motion.button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 };

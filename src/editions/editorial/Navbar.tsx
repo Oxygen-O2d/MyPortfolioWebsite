@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { profileData } from '../../data/profile';
 
@@ -25,6 +26,15 @@ export const Navbar: React.FC<NavbarProps> = ({
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [mobileMenuOpen]);
 
   const navLinks = [
     { index: "01", label: "Work", href: "#work" },
@@ -131,59 +141,95 @@ export const Navbar: React.FC<NavbarProps> = ({
               aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileMenuOpen}
             >
-              {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={mobileMenuOpen ? 'close' : 'menu'}
+                  initial={{ rotate: -90, opacity: 0 }}
+                  animate={{ rotate: 0, opacity: 1 }}
+                  exit={{ rotate: 90, opacity: 0 }}
+                  transition={{ duration: 0.16, ease: 'easeOut' }}
+                  className="flex items-center justify-center"
+                >
+                  {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+                </motion.span>
+              </AnimatePresence>
             </button>
           </div>
         </div>
 
         {/* Mobile Drawer Menu */}
-        {mobileMenuOpen && (
-          <div className="md:hidden bg-paper border-b border-rule px-5 py-5">
-            <nav className="flex flex-col divide-y divide-rule" aria-label="Mobile Navigation">
-              {navLinks.map((link) => (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="py-3 flex items-center justify-between text-sm text-ink hover:text-vermilion transition-colors"
-                >
-                  <span className="font-medium">{link.label}</span>
-                  <span className="font-mono text-xs text-muted">{link.index}</span>
-                </a>
-              ))}
-              <div className="pt-4 flex flex-wrap items-center justify-between gap-4 font-mono text-xs uppercase tracking-wider">
-                <div className="flex items-center gap-4">
-                  <a
-                    href={profileData.socialLinks.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-ink underline underline-offset-4"
+        <AnimatePresence initial={false}>
+          {mobileMenuOpen && (
+            <motion.div
+              key="editorial-mobile-menu"
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              className="md:hidden overflow-hidden bg-paper border-b border-rule"
+            >
+              <div className="px-5 py-5">
+                <nav className="flex flex-col divide-y divide-rule" aria-label="Mobile Navigation">
+                  {navLinks.map((link, idx) => (
+                    <motion.a
+                      key={link.label}
+                      href={link.href}
+                      initial={{ opacity: 0, x: -10 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0, x: -6 }}
+                      transition={{
+                        duration: 0.2,
+                        delay: idx * 0.035,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="py-3 flex items-center justify-between text-sm text-ink hover:text-vermilion transition-colors"
+                    >
+                      <span className="font-medium">{link.label}</span>
+                      <span className="font-mono text-xs text-muted">{link.index}</span>
+                    </motion.a>
+                  ))}
+                  <motion.div
+                    initial={{ opacity: 0, y: -6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.2, delay: navLinks.length * 0.035 }}
+                    className="pt-4 flex flex-wrap items-center justify-between gap-4 font-mono text-xs uppercase tracking-wider"
                   >
-                    GitHub ↗
-                  </a>
-                  <a
-                    href={profileData.socialLinks.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-ink underline underline-offset-4"
-                  >
-                    LinkedIn ↗
-                  </a>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    onSwitchEdition();
-                  }}
-                  className="px-2.5 py-1 border border-rule text-[10px] text-vermilion"
-                >
-                  W{String(isoWeek).padStart(2, '0')} · Blueprint ⇄
-                </button>
+                    <div className="flex items-center gap-4">
+                      <a
+                        href={profileData.socialLinks.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-ink underline underline-offset-4"
+                      >
+                        GitHub ↗
+                      </a>
+                      <a
+                        href={profileData.socialLinks.linkedin}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-ink underline underline-offset-4"
+                      >
+                        LinkedIn ↗
+                      </a>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMobileMenuOpen(false);
+                        onSwitchEdition();
+                      }}
+                      className="px-2.5 py-1 border border-rule text-[10px] text-vermilion"
+                    >
+                      W{String(isoWeek).padStart(2, '0')} · Blueprint ⇄
+                    </button>
+                  </motion.div>
+                </nav>
               </div>
-            </nav>
-          </div>
-        )}
+            </motion.div>
+          )}
+        </AnimatePresence>
       </header>
     </>
   );
