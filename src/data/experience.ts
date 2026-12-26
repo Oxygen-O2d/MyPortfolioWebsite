@@ -10,11 +10,10 @@ export const experienceData: ExperienceItem[] = [
     location: "India",
     current: true,
     description: [
-      "Building and maintaining end-to-end AI pipelines tailored for structured enterprise workflows and automation.",
-      "Designing reliable data manipulation and transformation steps to clean, normalize, reshape, and validate multi-source datasets before downstream consumption.",
-      "Collaborating with engineers to integrate model outputs cleanly into transformation stages with consistent schemas and reproducible execution."
+      "Build AI pipelines for structured enterprise workflows.",
+      "Design data manipulation and transformation steps to clean, reshape, and validate multi-source datasets."
     ],
-    technologies: ["AI Pipelines", "Data Manipulation", "Data Transformation", "Python", "SQL", "ETL Workflows"]
+    technologies: ["AI Pipelines", "Data Manipulation", "Data Transformation", "Python", "SQL"]
   },
   {
     id: "gdg-tech-head-aiml",
@@ -24,11 +23,10 @@ export const experienceData: ExperienceItem[] = [
     period: "2025 — 2026",
     location: "Surat, India",
     description: [
-      "Managed dual leadership responsibilities coordinating technical seminars, mentoring team leads, and driving AI/ML learning roadmaps across campus.",
-      "Oversaw AI/ML seminars focused on embeddings, model architectures, and practical applied workflows with clear technical explanations.",
-      "Resolved student technical queries and guided heads underneath to deliver high-quality hands-on sessions."
+      "Coordinated dual technical roles and mentored sub-team leads.",
+      "Oversaw AI/ML seminars covering embeddings, models, and practical workflows."
     ],
-    technologies: ["AI/ML Leadership", "Embeddings", "Model Architectures", "Technical Mentorship", "Seminars"]
+    technologies: ["Mentorship", "Embeddings", "Applied AI/ML"]
   },
   {
     id: "gdg-web-dev-head",
@@ -38,11 +36,9 @@ export const experienceData: ExperienceItem[] = [
     period: "2024 — 2025",
     location: "Surat, India",
     description: [
-      "Conducted multiple campus seminars to broaden student exposure to modern web technologies and software engineering practices.",
-      "Organized regular hands-on sessions teaching HTML, CSS, and JavaScript fundamentals to incoming engineering cohorts.",
-      "Guided students in exploring diverse career paths and building foundational web applications."
+      "Ran campus seminars and hands-on HTML, CSS, and JavaScript sessions for freshers."
     ],
-    technologies: ["JavaScript", "HTML5 & CSS3", "Web Engineering", "Git & GitHub", "Workshop Facilitation"]
+    technologies: ["HTML", "CSS", "JavaScript", "Git"]
   },
   {
     id: "amazon-ml-competitor",
@@ -52,10 +48,9 @@ export const experienceData: ExperienceItem[] = [
     period: "2024 — 2025",
     location: "India",
     description: [
-      "Secured 599th rank out of ~2,000 teams nationwide in the Amazon ML Hackathon by building a price prediction model using extracted image embeddings.",
-      "Evaluated and tuned model accuracy using Symmetric Mean Absolute Percentage Error (SMAPE) under competitive deadline constraints.",
-      "Built an LSTM-based Air Quality Index (AQI) forecasting model and a student performance analytics & factor mining pipeline under the Code Unnati Specialization."
+      "Ranked #599 of ~2,000 teams using image embeddings and SMAPE for price prediction.",
+      "Built an LSTM air quality (AQI) forecaster and student performance analytics."
     ],
-    technologies: ["Image Embeddings", "LSTM", "SMAPE", "Data Cleaning", "Visualization", "Scikit-Learn"]
+    technologies: ["Image Embeddings", "LSTM", "SMAPE", "Scikit-Learn"]
   }
 ];

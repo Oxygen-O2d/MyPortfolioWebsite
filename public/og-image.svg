@@ -1,25 +1,32 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
-  <rect width="1200" height="630" fill="#F6F4EF"/>
-  <rect x="44" y="44" width="1112" height="542" fill="none" stroke="#141413" stroke-width="1.5"/>
-  <line x1="44" y1="128" x2="1156" y2="128" stroke="#D9D4C9" stroke-width="1"/>
-  <line x1="44" y1="452" x2="1156" y2="452" stroke="#D9D4C9" stroke-width="1"/>
+  <rect width="1200" height="630" fill="#EBF0F4"/>
+  <defs>
+    <pattern id="bpGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(20,70,214,0.12)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bpGrid)"/>
 
-  <circle cx="88" cy="86" r="6" fill="#1F6B48"/>
-  <text x="106" y="91" font-family="'IBM Plex Mono', monospace" font-size="15" font-weight="500" fill="#45433E" letter-spacing="1.5">INTERN @ FORESTALLERS · AI PIPELINES &amp; DATA TRANSFORMATION</text>
-  <text x="1112" y="91" font-family="'IBM Plex Mono', monospace" font-size="15" fill="#68645C" text-anchor="end">PORTFOLIO — 2026</text>
+  <rect x="52" y="52" width="1104" height="534" fill="#0D1117"/>
+  <rect x="44" y="44" width="1104" height="534" fill="#FFFFFF" stroke="#0D1117" stroke-width="4"/>
 
-  <text x="80" y="270" font-family="Georgia, 'Times New Roman', serif" font-size="112" fill="#141413" letter-spacing="-2">Pratham <tspan font-style="italic" fill="#C8431A">Tailor</tspan></text>
-  <text x="84" y="346" font-family="'Inter', sans-serif" font-size="28" font-weight="400" fill="#45433E">AI Pipelines, Data Transformation, Offline-First RAG &amp; Computer Vision.</text>
-  <text x="84" y="392" font-family="'IBM Plex Mono', monospace" font-size="16" fill="#68645C">LocalPDFRAG · PDF RAG Copilot v2.0 · AIForensics · ALPR · Cryptography</text>
+  <rect x="44" y="44" width="1104" height="72" fill="#1446D6" stroke="#0D1117" stroke-width="4"/>
+  <text x="80" y="88" font-family="'IBM Plex Mono', monospace" font-size="18" font-weight="700" fill="#FFFFFF" letter-spacing="1">INTERN AT FORESTALLERS — AI PIPELINES &amp; DATA TRANSFORMATION</text>
+  <text x="1112" y="88" font-family="'IBM Plex Mono', monospace" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="end">SURAT, IN</text>
 
-  <text x="84" y="502" font-family="'IBM Plex Mono', monospace" font-size="13" fill="#68645C" letter-spacing="1">ACADEMICS</text>
-  <text x="84" y="538" font-family="Georgia, serif" font-size="32" fill="#141413">9.48 CGPA · Rank 3</text>
+  <text x="80" y="268" font-family="'Space Grotesk', sans-serif" font-size="108" font-weight="700" fill="#0D1117" letter-spacing="-3">PRATHAM <tspan fill="#1446D6">TAILOR</tspan></text>
+  <text x="84" y="338" font-family="'Inter', sans-serif" font-size="28" font-weight="500" fill="#0D1117">AI Pipelines, Data Transformation, LocalPDFRAG &amp; Computer Vision.</text>
+  <text x="84" y="384" font-family="'IBM Plex Mono', monospace" font-size="18" font-weight="600" fill="#1446D6">B.E. Computer Engineering (GTU)</text>
 
-  <line x1="420" y1="452" x2="420" y2="586" stroke="#D9D4C9" stroke-width="1"/>
-  <text x="456" y="502" font-family="'IBM Plex Mono', monospace" font-size="13" fill="#68645C" letter-spacing="1">CURRENT ROLE</text>
-  <text x="456" y="538" font-family="Georgia, serif" font-size="32" fill="#141413">Intern @ Forestallers</text>
+  <rect x="84" y="444" width="320" height="92" fill="#EBF0F4" stroke="#0D1117" stroke-width="3"/>
+  <text x="108" y="476" font-family="'IBM Plex Mono', monospace" font-size="13" font-weight="700" fill="#1446D6">ACADEMICS</text>
+  <text x="108" y="516" font-family="'Space Grotesk', sans-serif" font-size="34" font-weight="700" fill="#0D1117">9.48 CGPA · #3</text>
 
-  <line x1="800" y1="452" x2="800" y2="586" stroke="#D9D4C9" stroke-width="1"/>
-  <text x="836" y="502" font-family="'IBM Plex Mono', monospace" font-size="13" fill="#68645C" letter-spacing="1">CASE STUDIES</text>
-  <text x="836" y="538" font-family="Georgia, serif" font-size="32" fill="#C8431A">05 Shipped Systems</text>
+  <rect x="434" y="444" width="310" height="92" fill="#EBF0F4" stroke="#0D1117" stroke-width="3"/>
+  <text x="458" y="476" font-family="'IBM Plex Mono', monospace" font-size="13" font-weight="700" fill="#1446D6">CURRENT ROLE</text>
+  <text x="458" y="516" font-family="'Space Grotesk', sans-serif" font-size="32" font-weight="700" fill="#0D1117">Forestallers</text>
+
+  <rect x="774" y="444" width="334" height="92" fill="#0D1117" stroke="#0D1117" stroke-width="3"/>
+  <text x="798" y="476" font-family="'IBM Plex Mono', monospace" font-size="13" font-weight="700" fill="#FFFFFF">PORTFOLIO</text>
+  <text x="798" y="516" font-family="'Space Grotesk', sans-serif" font-size="32" font-weight="700" fill="#FFFFFF">5 Case Studies</text>
 </svg>

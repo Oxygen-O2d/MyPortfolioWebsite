@@ -2,44 +2,38 @@ import { AwardItem } from '../types';
 
 export const awardsData: AwardItem[] = [
   {
-    title: "Institute Academic Excellence Award",
-    organization: "C.K Pithawala College of Engineering & Technology",
+    title: "Academic Excellence",
+    organization: "C.K. Pithawala College of Engineering & Technology",
     achievement: "Institute Rank 3 & Department Rank 2",
     metric: "9.48 CGPA",
     details: [
-      "Awarded for exceptional academic standing across the entire engineering institute.",
-      "Maintained top 1% academic consistency with deep focus on algorithms, systems, and machine learning."
+      "Awarded for academic standing in B.E. Computer Engineering (GTU)."
     ]
   },
   {
-    title: "Amazon ML Hackathon Finalist",
+    title: "Amazon ML Hackathon",
     organization: "Amazon India",
-    achievement: "Secured 599th Rank out of ~2,000 Teams Across India",
-    metric: "Top 30% Nationwide",
+    achievement: "Rank #599 out of ~2,000 teams",
+    metric: "Top 30%",
     details: [
-      "Engineered an automated price prediction system leveraging high-dimensional image embeddings extracted from complex catalog datasets.",
-      "Optimized model loss and evaluation metrics using Symmetric Mean Absolute Percentage Error (SMAPE) to achieve high predictive accuracy under strict competitive time limits."
+      "Built a price prediction model using image embeddings and evaluated with SMAPE."
     ]
   },
   {
-    title: "GDG Study Jam — Highest Tier Completion",
-    organization: "Google Developers Group (GDG)",
-    achievement: "Top-Tier Proficiency in Generative AI",
-    metric: "Highest Tier",
+    title: "GDG Study Jam",
+    organization: "Google Developer Groups",
+    achievement: "Highest tier completion in Generative AI labs",
+    metric: "Top Tier",
     details: [
-      "Successfully solved and completed all advanced Generative AI cloud labs and prompt-engineering workflows.",
-      "Earned official Google developer community rewards, recognition, and badges for hands-on technical excellence."
+      "Completed advanced Generative AI labs and earned community recognition and swags."
     ]
   },
   {
-    title: "Professional ML & Deep Learning Certifications",
-    organization: "Specialized Programs & Code Unnati",
-    achievement: "Supervised ML, Neural Networks & Python Foundations",
-    metric: "Certified",
+    title: "Certifications & Courses",
+    organization: "Code Unnati & Online Programs",
+    achievement: "Supervised ML, Neural Networks (ongoing), Crash Course on Python",
     details: [
-      "Supervised Machine Learning: Regression, multi-class classification, feature scaling, and model evaluation with Python libraries.",
-      "Neural Networks: Artificial neural network architectures, backpropagation, and deep learning foundations.",
-      "Code Unnati AI Specialization: Developed LSTM-based Air Quality Index (AQI) forecasting and student performance factor mining systems."
+      "Hands-on work with regression, classification, Python foundations, and LSTM forecasting."
     ]
   }
 ];

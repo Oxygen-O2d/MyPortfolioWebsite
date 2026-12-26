@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- Primary Meta Tags -->
-  <title>Pratham Tailor — AI Pipelines, Data Transformation &amp; Systems Engineering</title>
-  <meta name="title" content="Pratham Tailor — AI Pipelines, Data Transformation &amp; Systems Engineering" />
-  <meta name="description" content="Portfolio of Pratham Tailor: AI &amp; Data Transformation Intern at Forestallers, B.E. CS (9.48 CGPA, Rank 3), building LocalPDFRAG, hybrid RAG pipelines, data transformation workflows, and computer vision systems." />
+  <title>Pratham Tailor — AI Pipelines, Data Transformation &amp; Systems</title>
+  <meta name="title" content="Pratham Tailor — AI Pipelines, Data Transformation &amp; Systems" />
+  <meta name="description" content="Portfolio of Pratham Tailor: AI &amp; Data Transformation Intern at Forestallers, B.E. Computer Engineering (GTU) student building local-first RAG tools, AI pipelines, and computer vision systems." />
   <meta name="keywords" content="Pratham Tailor, Forestallers, AI Pipelines, Data Manipulation, Data Transformation, LocalPDFRAG, RAG, LanceDB, FastAPI, PyTorch, YOLOv8, Computer Vision" />
   <meta name="author" content="Pratham Tailor" />
-  <meta name="theme-color" content="#F6F4EF" />
+  <meta name="theme-color" content="#EBF0F4" />
   <link rel="canonical" href="https://oxygen-o2d.github.io/MyPortfolioWebsite/" />
 
   <!-- Favicon -->
@@ -20,49 +20,22 @@
   <!-- OpenGraph / LinkedIn / Discord -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://oxygen-o2d.github.io/MyPortfolioWebsite/" />
-  <meta property="og:title" content="Pratham Tailor — AI Pipelines, Data Transformation &amp; Systems Engineering" />
-  <meta property="og:description" content="Intern at Forestallers building AI pipelines &amp; data transformation. Architectural case studies: LocalPDFRAG, PDF RAG Copilot v2.0, AIForensics, ALPR &amp; Cryptography." />
+  <meta property="og:title" content="Pratham Tailor — AI Pipelines, Data Transformation &amp; Systems" />
+  <meta property="og:description" content="AI &amp; Data Transformation Intern at Forestallers. B.E. Computer Engineering (GTU). Projects: LocalPDFRAG, PDF RAG Copilot v2.0, AIForensics, ALPR &amp; Transcript Secure Exchange." />
   <meta property="og:image" content="./og-image.svg" />
-  <meta property="og:site_name" content="Pratham Tailor Portfolio" />
+  <meta property="og:site_name" content="Pratham Tailor" />
 
   <!-- Twitter / X -->
   <meta property="twitter:card" content="summary_large_image" />
   <meta property="twitter:url" content="https://oxygen-o2d.github.io/MyPortfolioWebsite/" />
-  <meta property="twitter:title" content="Pratham Tailor — AI Pipelines, Data Transformation &amp; Systems Engineering" />
-  <meta property="twitter:description" content="Intern at Forestallers building AI pipelines &amp; data transformation. Architectural case studies: LocalPDFRAG, PDF RAG Copilot v2.0, AIForensics, ALPR &amp; Cryptography." />
+  <meta property="twitter:title" content="Pratham Tailor — AI Pipelines, Data Transformation &amp; Systems" />
+  <meta property="twitter:description" content="AI &amp; Data Transformation Intern at Forestallers. B.E. Computer Engineering (GTU). Projects: LocalPDFRAG, PDF RAG Copilot v2.0, AIForensics, ALPR &amp; Transcript Secure Exchange." />
   <meta property="twitter:image" content="./og-image.svg" />
 
-  <!-- Weekly Edition Pre-Paint Resolver (zero theme flash) -->
-  <script>
-    (function () {
-      try {
-        var params = new URLSearchParams(window.location.search);
-        var override = (params.get('edition') || '').toLowerCase();
-        var edition;
-        if (override === 'editorial' || override === 'blueprint') {
-          edition = override;
-        } else {
-          var epoch = Date.UTC(2025, 0, 6, 0, 0, 0, 0);
-          var weekIdx = Math.floor((Date.now() - epoch) / 604800000);
-          edition = (((weekIdx % 2) + 2) % 2 === 0) ? 'editorial' : 'blueprint';
-        }
-        document.documentElement.setAttribute('data-edition', edition);
-        if (edition === 'editorial') {
-          var savedTheme = window.localStorage.getItem('pt-portfolio-theme');
-          if (savedTheme === 'ink') {
-            document.documentElement.setAttribute('data-theme', 'ink');
-          }
-        }
-      } catch (e) {
-        document.documentElement.setAttribute('data-edition', 'editorial');
-      }
-    })();
-  </script>
-
-  <!-- Typography for Both Weekly Editions -->
+  <!-- Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <!-- JSON-LD Structured Data -->
   <script type="application/ld+json">
@@ -75,6 +48,10 @@
     "worksFor": {
       "@type": "Organization",
       "name": "Forestallers"
+    },
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "C.K. Pithawala College of Engineering & Technology (GTU)"
     },
     "knowsAbout": [
       "AI Pipelines",
@@ -92,7 +69,7 @@
   }
   </script>
 </head>
-<body>
+<body class="bp-grid text-pitch">
   <div id="root"></div>
   <script type="module" src="/src/main.tsx"></script>
 </body>

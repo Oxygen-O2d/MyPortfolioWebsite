@@ -64,6 +64,7 @@ export interface Project {
   year: string;
   platform: string;
   summary: string;
+  demoDescription: string;
   keyMetrics: Metric[];
   techStack: string[];
   githubUrl?: string;
@@ -111,7 +112,6 @@ export interface SkillCategory {
   description: string;
   skills: {
     name: string;
-    level: string;
     focus: string;
   }[];
 }
@@ -126,9 +126,7 @@ export interface ProfileData {
     company: string;
     focus: string;
   };
-  engineeringFocus: string;
   shortBio: string;
-  bioDetails: string[];
   location: string;
   email: string;
   phone?: string;
@@ -138,5 +136,4 @@ export interface ProfileData {
     resume: string;
     email: string;
   };
-  ledger: { label: string; value: string; accent?: boolean }[];
 }

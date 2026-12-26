@@ -6,26 +6,21 @@ import {
   Layers,
   Copy,
   Check,
-  Repeat,
   Compass,
-  SunMoon,
+  FileDown,
 } from 'lucide-react';
 import { projectsData } from '../../data/projects';
 import { profileData } from '../../data/profile';
-import { PortfolioEdition } from '../../utils/weeklyEdition';
 
 interface CommandPaletteProps {
   open: boolean;
   onClose: () => void;
-  edition: PortfolioEdition;
-  isoWeek: number;
-  onSwitchEdition: () => void;
   onOpenProject: (projectId: string) => void;
 }
 
 interface PaletteItem {
   id: string;
-  group: 'Navigation' | 'Case Studies' | 'Actions';
+  group: 'Navigation' | 'Projects' | 'Actions';
   label: string;
   hint: string;
   keywords: string;
@@ -36,17 +31,14 @@ interface PaletteItem {
 export const CommandPalette: React.FC<CommandPaletteProps> = ({
   open,
   onClose,
-  edition,
-  isoWeek,
-  onSwitchEdition,
   onOpenProject,
 }) => {
   const [query, setQuery] = useState('');
   const [activeIdx, setActiveIdx] = useState(0);
   const [copied, setCopied] = useState(false);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
-
-  const isEditorial = edition === 'editorial';
+  const previousFocusRef = useRef<HTMLElement | null>(null);
 
   const items = useMemo<PaletteItem[]>(() => {
     const jump = (id: string) => {
@@ -57,133 +49,116 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     };
 
     return [
-      // Navigation
       {
         id: 'nav-hero',
         group: 'Navigation',
-        label: 'Top / Hero',
+        label: 'Top / Intro',
         hint: '00',
-        keywords: 'home intro start top forestallers',
-        icon: <Compass className="w-3.5 h-3.5" />,
+        keywords: 'home intro start top',
+        icon: <Compass className="w-4 h-4" aria-hidden="true" />,
         run: () => jump('hero'),
       },
       {
         id: 'nav-work',
         group: 'Navigation',
-        label: 'Selected Work & Case Studies',
+        label: 'Projects',
         hint: '01',
-        keywords: 'projects portfolio systems rag',
-        icon: <Compass className="w-3.5 h-3.5" />,
+        keywords: 'projects portfolio work rag',
+        icon: <Compass className="w-4 h-4" aria-hidden="true" />,
         run: () => jump('work'),
       },
       {
         id: 'nav-exp',
         group: 'Navigation',
-        label: 'Experience & Leadership',
+        label: 'Experience',
         hint: '02',
         keywords: 'forestallers gdg intern amazon',
-        icon: <Compass className="w-3.5 h-3.5" />,
+        icon: <Compass className="w-4 h-4" aria-hidden="true" />,
         run: () => jump('experience'),
       },
       {
         id: 'nav-edu',
         group: 'Navigation',
-        label: 'Education, Honors & Certifications',
+        label: 'Education & Honors',
         hint: '03',
-        keywords: 'cgpa 9.48 rank college amazon hackathon',
-        icon: <Compass className="w-3.5 h-3.5" />,
+        keywords: 'cgpa 9.48 rank college gtu computer engineering hackathon',
+        icon: <Compass className="w-4 h-4" aria-hidden="true" />,
         run: () => jump('education'),
       },
       {
         id: 'nav-skills',
         group: 'Navigation',
-        label: 'Skills & Data Transformation',
+        label: 'Skills',
         hint: '04',
         keywords: 'data manipulation transformation pipelines python sql pytorch',
-        icon: <Compass className="w-3.5 h-3.5" />,
+        icon: <Compass className="w-4 h-4" aria-hidden="true" />,
         run: () => jump('skills'),
       },
       {
         id: 'nav-contact',
         group: 'Navigation',
-        label: 'Contact & Direct Form',
+        label: 'Contact',
         hint: '05',
         keywords: 'email phone hire message',
-        icon: <Compass className="w-3.5 h-3.5" />,
+        icon: <Compass className="w-4 h-4" aria-hidden="true" />,
         run: () => jump('contact'),
       },
-      // Case Studies
       ...projectsData.map((p) => ({
         id: `proj-${p.id}`,
-        group: 'Case Studies' as const,
+        group: 'Projects' as const,
         label: `${p.index} — ${p.title}`,
         hint: p.category,
         keywords: `${p.title} ${p.shortTagline} ${p.techStack.join(' ')}`,
-        icon: <Layers className="w-3.5 h-3.5" />,
+        icon: <Layers className="w-4 h-4" aria-hidden="true" />,
         run: () => {
           onClose();
           onOpenProject(p.id);
         },
       })),
-      // Actions
       {
-        id: 'act-edition',
+        id: 'act-resume',
         group: 'Actions',
-        label:
-          edition === 'editorial'
-            ? `Switch to Blueprint Edition (W${String(isoWeek).padStart(2, '0')})`
-            : `Switch to Editorial Edition (W${String(isoWeek).padStart(2, '0')})`,
-        hint: 'Swap',
-        keywords: 'design theme edition rotate weekly blueprint editorial',
-        icon: <Repeat className="w-3.5 h-3.5" />,
+        label: 'Download Résumé (PDF)',
+        hint: 'PDF',
+        keywords: 'resume cv pdf download',
+        icon: <FileDown className="w-4 h-4" aria-hidden="true" />,
         run: () => {
+          const link = document.createElement('a');
+          link.href = profileData.socialLinks.resume;
+          link.download = 'Pratham-Tailor-Resume.pdf';
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
           onClose();
-          onSwitchEdition();
         },
       },
-      ...(isEditorial
-        ? [
-            {
-              id: 'act-paper-ink',
-              group: 'Actions' as const,
-              label: 'Toggle Paper / Ink Dark Mode',
-              hint: 'Theme',
-              keywords: 'dark light theme paper ink mode',
-              icon: <SunMoon className="w-3.5 h-3.5" />,
-              run: () => {
-                const current = document.documentElement.getAttribute('data-theme');
-                const next = current === 'ink' ? 'paper' : 'ink';
-                if (next === 'ink') document.documentElement.setAttribute('data-theme', 'ink');
-                else document.documentElement.removeAttribute('data-theme');
-                window.localStorage.setItem('pt-portfolio-theme', next);
-                onClose();
-              },
-            },
-          ]
-        : []),
       {
         id: 'act-copy-email',
         group: 'Actions',
         label: `Copy Email — ${profileData.email}`,
         hint: copied ? 'Copied' : 'Copy',
         keywords: 'email mail contact copy',
-        icon: copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />,
+        icon: copied ? (
+          <Check className="w-4 h-4" aria-hidden="true" />
+        ) : (
+          <Copy className="w-4 h-4" aria-hidden="true" />
+        ),
         run: () => {
           navigator.clipboard.writeText(profileData.email);
           setCopied(true);
           setTimeout(() => {
             setCopied(false);
             onClose();
-          }, 550);
+          }, 500);
         },
       },
       {
         id: 'act-github',
         group: 'Actions',
         label: 'Open GitHub Profile',
-        hint: '↗',
+        hint: 'Link',
         keywords: 'github code repos oxygen-o2d',
-        icon: <ArrowUpRight className="w-3.5 h-3.5" />,
+        icon: <ArrowUpRight className="w-4 h-4" aria-hidden="true" />,
         run: () => {
           window.open(profileData.socialLinks.github, '_blank', 'noopener,noreferrer');
           onClose();
@@ -193,16 +168,16 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         id: 'act-linkedin',
         group: 'Actions',
         label: 'Open LinkedIn Profile',
-        hint: '↗',
+        hint: 'Link',
         keywords: 'linkedin profile network',
-        icon: <ArrowUpRight className="w-3.5 h-3.5" />,
+        icon: <ArrowUpRight className="w-4 h-4" aria-hidden="true" />,
         run: () => {
           window.open(profileData.socialLinks.linkedin, '_blank', 'noopener,noreferrer');
           onClose();
         },
       },
     ];
-  }, [edition, isoWeek, isEditorial, copied, onClose, onSwitchEdition, onOpenProject]);
+  }, [copied, onClose, onOpenProject]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -215,42 +190,79 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     );
   }, [items, query]);
 
+  // Save/restore focus and lock scroll
   useEffect(() => {
     if (open) {
+      previousFocusRef.current = document.activeElement as HTMLElement | null;
       setQuery('');
       setActiveIdx(0);
+      document.body.style.overflow = 'hidden';
       requestAnimationFrame(() => inputRef.current?.focus());
+    } else {
+      document.body.style.overflow = 'unset';
+      if (previousFocusRef.current) {
+        previousFocusRef.current.focus();
+        previousFocusRef.current = null;
+      }
     }
+    return () => {
+      document.body.style.overflow = 'unset';
+    };
   }, [open]);
 
   useEffect(() => {
     setActiveIdx(0);
   }, [query]);
 
+  // Keyboard navigation + focus trap
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         e.preventDefault();
         onClose();
-      } else if (e.key === 'ArrowDown') {
+        return;
+      }
+      if (e.key === 'ArrowDown') {
         e.preventDefault();
         setActiveIdx((i) => (filtered.length ? (i + 1) % filtered.length : 0));
-      } else if (e.key === 'ArrowUp') {
+        return;
+      }
+      if (e.key === 'ArrowUp') {
         e.preventDefault();
         setActiveIdx((i) =>
           filtered.length ? (i - 1 + filtered.length) % filtered.length : 0
         );
-      } else if (e.key === 'Enter') {
+        return;
+      }
+      if (e.key === 'Enter' && document.activeElement === inputRef.current) {
         e.preventDefault();
         filtered[activeIdx]?.run();
+        return;
+      }
+      if (e.key === 'Tab' && dialogRef.current) {
+        const focusable = Array.from(
+          dialogRef.current.querySelectorAll<HTMLElement>(
+            'input, button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
+          )
+        );
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [open, filtered, activeIdx, onClose]);
 
-  const groups = ['Navigation', 'Case Studies', 'Actions'] as const;
+  const groups = ['Navigation', 'Projects', 'Actions'] as const;
 
   return (
     <AnimatePresence>
@@ -258,10 +270,8 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         <motion.div
           role="dialog"
           aria-modal="true"
-          aria-label="Quick command palette"
-          className={`fixed inset-0 z-[9000] flex items-start justify-center pt-[12vh] px-4 ${
-            isEditorial ? 'bg-ink/45 backdrop-blur-[2px]' : 'bg-pitch/70'
-          }`}
+          aria-label="Quick search and navigation"
+          className="fixed inset-0 z-[9000] flex items-start justify-center pt-[12vh] px-4 bg-pitch/70"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -269,56 +279,37 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
           onClick={onClose}
         >
           <motion.div
-            className={`w-full max-w-xl overflow-hidden ${
-              isEditorial
-                ? 'bg-paper border border-ink shadow-2xl'
-                : 'bg-white border-2 border-pitch bp-shadow-cobalt'
-            }`}
+            ref={dialogRef}
+            className="w-full max-w-xl overflow-hidden bg-white border-2 border-pitch bp-shadow-cobalt"
             initial={{ opacity: 0, y: -18, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -12, scale: 0.97 }}
             transition={{ type: 'spring', stiffness: 360, damping: 28 }}
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Search Input */}
-            <div
-              className={`flex items-center gap-3 px-4 py-3.5 border-b ${
-                isEditorial ? 'border-rule bg-sheet' : 'border-b-2 border-pitch bg-blueprint/40'
-              }`}
-            >
-              <Search
-                className={`w-4 h-4 shrink-0 ${
-                  isEditorial ? 'text-vermilion' : 'text-cobalt'
-                }`}
-              />
+            <div className="flex items-center gap-3 px-4 py-3.5 border-b-2 border-pitch bg-blueprint/40">
+              <Search className="w-4 h-4 shrink-0 text-cobalt" aria-hidden="true" />
+              <label htmlFor="cmd-search-input" className="sr-only">
+                Search sections, projects, or actions
+              </label>
               <input
+                id="cmd-search-input"
                 ref={inputRef}
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Jump to section, open case study, or swap edition..."
-                className={`w-full bg-transparent text-sm focus:outline-none ${
-                  isEditorial
-                    ? 'text-ink placeholder-muted'
-                    : 'text-pitch placeholder-pitch/50 font-mono text-xs'
-                }`}
+                placeholder="Jump to section, open a project, or copy email..."
+                className="w-full bg-transparent text-sm text-pitch placeholder-pitch/70 font-sans focus:outline-none"
               />
-              <kbd
-                className={`hidden sm:inline-block px-1.5 py-0.5 font-mono text-[10px] ${
-                  isEditorial
-                    ? 'border border-rule text-muted'
-                    : 'border border-pitch bg-white text-pitch font-bold'
-                }`}
-              >
+              <kbd className="hidden sm:inline-block px-2 py-0.5 font-mono text-xs border border-pitch bg-white text-pitch font-bold">
                 ESC
               </kbd>
             </div>
 
-            {/* Results List */}
             <div className="max-h-[52vh] overflow-y-auto p-2">
               {filtered.length === 0 ? (
-                <div className="py-10 text-center font-mono text-xs text-muted">
-                  No matching commands.
+                <div className="py-10 text-center font-mono text-xs text-pitch/80">
+                  No matching results.
                 </div>
               ) : (
                 groups.map((group) => {
@@ -326,11 +317,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                   if (groupItems.length === 0) return null;
                   return (
                     <div key={group} className="mb-2 last:mb-0">
-                      <div
-                        className={`px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] ${
-                          isEditorial ? 'text-muted' : 'text-cobalt font-bold'
-                        }`}
-                      >
+                      <div className="px-2.5 py-1.5 font-mono text-xs uppercase tracking-wider text-cobalt font-bold">
                         {group}
                       </div>
                       {groupItems.map((item) => {
@@ -344,21 +331,17 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                             onClick={item.run}
                             className={`w-full px-3 py-2.5 flex items-center justify-between gap-3 text-left transition-colors ${
                               selected
-                                ? isEditorial
-                                  ? 'bg-ink text-paper'
-                                  : 'bg-cobalt text-white'
-                                : isEditorial
-                                  ? 'text-ink hover:bg-linen'
-                                  : 'text-pitch hover:bg-blueprint'
+                                ? 'bg-cobalt text-white'
+                                : 'text-pitch hover:bg-blueprint'
                             }`}
                           >
                             <span className="flex items-center gap-2.5 text-sm font-medium min-w-0">
-                              <span className="shrink-0 opacity-80">{item.icon}</span>
+                              <span className="shrink-0">{item.icon}</span>
                               <span className="truncate">{item.label}</span>
                             </span>
                             <span
-                              className={`shrink-0 font-mono text-[10px] uppercase tracking-wider ${
-                                selected ? 'opacity-90' : 'opacity-55'
+                              className={`shrink-0 font-mono text-xs uppercase tracking-wider ${
+                                selected ? 'text-white' : 'text-pitch/75'
                               }`}
                             >
                               {item.hint}
@@ -372,16 +355,9 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
               )}
             </div>
 
-            {/* Footer Hints */}
-            <div
-              className={`px-4 py-2 border-t flex items-center justify-between font-mono text-[10px] ${
-                isEditorial
-                  ? 'border-rule bg-linen/50 text-muted'
-                  : 'border-t-2 border-pitch bg-blueprint text-pitch font-bold'
-              }`}
-            >
-              <span>↑↓ Navigate · ↵ Select</span>
-              <span>⌘K / Ctrl+K</span>
+            <div className="px-4 py-2.5 border-t-2 border-pitch bg-blueprint flex items-center justify-between font-mono text-xs text-pitch font-bold">
+              <span>↑↓ Navigate · Enter Select</span>
+              <span>Ctrl+K / ⌘K</span>
             </div>
           </motion.div>
         </motion.div>
