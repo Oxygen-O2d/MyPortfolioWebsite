@@ -31,12 +31,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette }) => {
     <header className="sticky top-0 z-40 bg-white border-b-2 border-pitch">
       <div className="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
         <a href="#hero" className="flex items-center gap-3 whitespace-nowrap">
-          <span
-            aria-hidden="true"
-            className="w-9 h-9 bg-cobalt border-2 border-pitch text-white font-mono text-sm font-bold flex items-center justify-center"
-          >
-            PT
-          </span>
+          <img
+            src={`${import.meta.env.BASE_URL}logo.png`}
+            alt=""
+            width={36}
+            height={36}
+            className="w-9 h-9 border-2 border-pitch object-cover shrink-0 bg-blueprint"
+          />
           <span className="font-display font-bold text-base uppercase tracking-tight text-pitch">
             Pratham Tailor
           </span>

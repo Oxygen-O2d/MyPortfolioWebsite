@@ -41,23 +41,44 @@ export const Hero: React.FC = () => {
             <span>Surat, India</span>
           </div>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ type: 'spring', stiffness: 220, damping: 22, delay: 0.12 }}
-            className="font-display font-bold text-[clamp(3rem,8.5vw,6.6rem)] leading-[0.94] tracking-[-0.04em] uppercase text-pitch mb-6"
-          >
-            Pratham <span className="text-cobalt">Tailor</span>
-          </motion.h1>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+            <div className="lg:col-span-8 min-w-0">
+              <motion.h1
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ type: 'spring', stiffness: 220, damping: 22, delay: 0.12 }}
+                className="font-display font-bold text-[clamp(3rem,8.5vw,6.6rem)] leading-[0.94] tracking-[-0.04em] uppercase text-pitch mb-6"
+              >
+                Pratham <span className="text-cobalt">Tailor</span>
+              </motion.h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ type: 'spring', stiffness: 220, damping: 24, delay: 0.2 }}
-            className="text-lg sm:text-xl font-medium text-pitch leading-relaxed max-w-3xl mb-8"
-          >
-            {profileData.shortBio}
-          </motion.p>
+              <motion.p
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ type: 'spring', stiffness: 220, damping: 24, delay: 0.2 }}
+                className="text-lg sm:text-xl font-medium text-pitch leading-relaxed max-w-3xl mb-8"
+              >
+                {profileData.shortBio}
+              </motion.p>
+            </div>
+
+            <motion.div
+              initial={{ opacity: 0, scale: 0.92, y: 16 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              transition={{ type: 'spring', stiffness: 230, damping: 22, delay: 0.16 }}
+              className="order-first lg:order-last lg:col-span-4 flex lg:justify-end"
+            >
+              <div className="w-28 sm:w-36 lg:w-full lg:max-w-[280px] aspect-square border-2 border-pitch bp-shadow-sm bg-blueprint overflow-hidden">
+                <img
+                  src={`${import.meta.env.BASE_URL}avatar.jpg`}
+                  alt="Pratham Tailor voxel avatar portrait"
+                  width={640}
+                  height={640}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            </motion.div>
+          </div>
 
           <motion.div
             initial={{ opacity: 0, y: 12 }}
