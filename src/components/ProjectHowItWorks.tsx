@@ -161,10 +161,9 @@ export const ProjectHowItWorks: React.FC<ProjectHowItWorksProps> = ({
         )}
       </div>
 
-      {/* Fixed 16:9 Vector Diagram Stage */}
+      {/* Fixed 16:9 Vector Diagram Stage (decorative; full description in sr-only figcaption) */}
       <div
-        role="img"
-        aria-label={description}
+        aria-hidden="true"
         className="relative aspect-video w-full overflow-hidden border-b border-pitch/25"
       >
         {entry.render(isStatic ? -1 : step, isStatic)}
@@ -172,7 +171,7 @@ export const ProjectHowItWorks: React.FC<ProjectHowItWorksProps> = ({
 
       {/* Active step readout (always >= 12px/14px legible HTML text at 390px) */}
       {isStatic ? (
-        <div className="px-4 py-3 bg-blueprint/30 border-b border-pitch/20">
+        <div className="px-4 py-3 bg-blueprint/30">
           <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2 text-xs text-pitch">
             {entry.steps.map((st) => (
               <li key={st.num} className="leading-snug">
@@ -183,7 +182,7 @@ export const ProjectHowItWorks: React.FC<ProjectHowItWorksProps> = ({
           </ol>
         </div>
       ) : (
-        <div className="px-4 py-2.5 bg-blueprint/30 border-b border-pitch/20 flex items-baseline gap-2.5 min-h-[44px]">
+        <div className="px-4 py-3 bg-blueprint/30 flex items-baseline gap-2.5 min-h-[48px]">
           <span className="shrink-0 font-mono text-xs font-bold text-cobalt tabular-nums">
             {current.num}/{String(totalSteps).padStart(2, '0')} {current.label}
           </span>
@@ -191,9 +190,8 @@ export const ProjectHowItWorks: React.FC<ProjectHowItWorksProps> = ({
         </div>
       )}
 
-      <figcaption className="px-4 py-2.5 text-sm text-pitch/80 bg-white leading-snug">
-        {description}
-      </figcaption>
+      {/* Long description kept for screen readers, hidden visually */}
+      <figcaption className="sr-only">{description}</figcaption>
     </figure>
   );
 };

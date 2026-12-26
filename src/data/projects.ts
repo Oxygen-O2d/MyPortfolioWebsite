@@ -160,13 +160,13 @@ export const projectsData: Project[] = [
     category: "LLM & Edge RAG",
     year: "2026",
     platform: "Chrome Extension (Manifest V3)",
-    summary: "A 100% self-contained Chrome Extension for contextual AI document analysis. Replaces cloud server dependencies and heavy WASM vectors with a pure JavaScript BM25 ranking algorithm, native IndexedDB persistence, and an isolated Offscreen Document pipeline.",
+    summary: "A Chrome Extension for contextual AI document analysis where PDF extraction, indexing, and retrieval run locally in the browser, and only the question and top retrieved chunks are sent to the chosen LLM provider.",
     demoDescription: "How it works: A PDF is read, chunked, stored, and ranked with BM25 inside the browser. Only the question and top 4 chunks are sent to the LLM provider to stream the answer.",
     isFlagship: true,
     keyMetrics: [
-      { label: "Retrieval Latency", value: "<8ms", subtext: "Zero-network in-browser search" },
+      { label: "Retrieval Latency", value: "<8ms", subtext: "Local in-browser BM25 search" },
+      { label: "Data Sent to LLM", value: "Top 4 chunks", subtext: "Indexing & retrieval stay local" },
       { label: "Backend Cloud Cost", value: "$0", subtext: "Fully client-side execution" },
-      { label: "Privacy Rating", value: "100%", subtext: "Zero document bytes leave device" },
       { label: "CSP Compliance", value: "Manifest V3", subtext: "Strict zero-eval / no-WASM" }
     ],
     techStack: [
@@ -240,6 +240,7 @@ export const projectsData: Project[] = [
       ],
       measurableOutcomes: [
         { label: "Search Latency", value: "<8ms", subtext: "Average query execution time" },
+        { label: "Data Sent to LLM", value: "Top 4 chunks", subtext: "Indexing & retrieval stay local" },
         { label: "RAM Footprint", value: "<45MB", subtext: "vs. >400MB for WASM embeddings" },
         { label: "Zero Infrastructure", value: "$0/mo", subtext: "Zero cloud servers or DB costs" }
       ],
