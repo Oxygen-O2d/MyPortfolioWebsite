@@ -33,62 +33,108 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
       </span>
     </div>
 
-    {/* Optional Demo Video / Poster (hidden cleanly if neither exists) */}
-    <ProjectMedia projectId={project.id} description={project.demoDescription} />
+    {/* Wide Flagship Layout: true 16:9 illustration side-by-side with summary & metrics */}
+    {wide ? (
+      <div className="grid grid-cols-1 lg:grid-cols-12 flex-1">
+        <div className="lg:col-span-6 lg:border-r-2 border-pitch [&>figure]:border-b-2 lg:[&>figure]:border-b-0 [&>figure]:h-full [&>figure]:flex [&>figure]:flex-col [&>figure]:justify-between bg-white">
+          <ProjectMedia projectId={project.id} description={project.demoDescription} />
+        </div>
 
-    {/* Card Body */}
-    <div
-      className={`p-6 flex-1 flex flex-col justify-between ${
-        wide ? 'lg:flex-row lg:gap-8 lg:items-start' : ''
-      }`}
-    >
-      <div className={wide ? 'lg:flex-1' : ''}>
-        <h3
-          className={`font-display font-bold tracking-tight text-pitch uppercase mb-1.5 ${
-            wide ? 'text-3xl sm:text-4xl' : 'text-2xl'
-          }`}
-        >
-          {project.title}
-        </h3>
-        <p className="font-mono text-xs font-bold text-cobalt mb-3">
-          {project.shortTagline}
-        </p>
-        <p className="text-sm sm:text-base text-pitch/85 leading-relaxed mb-5 max-w-2xl">
-          {project.summary}
-        </p>
-      </div>
+        <div className="lg:col-span-6 p-6 sm:p-7 flex flex-col justify-between gap-5">
+          <div>
+            <h3 className="font-display font-bold tracking-tight text-pitch uppercase text-3xl sm:text-4xl mb-1.5">
+              {project.title}
+            </h3>
+            <p className="font-mono text-xs font-bold text-cobalt mb-3">
+              {project.shortTagline}
+            </p>
+            <p className="text-sm sm:text-base text-pitch/85 leading-relaxed mb-5">
+              {project.summary}
+            </p>
+          </div>
 
-      <div className={wide ? 'lg:w-[360px] lg:shrink-0' : ''}>
-        <dl className="grid grid-cols-2 border-2 border-pitch divide-x-2 divide-pitch mb-4 bg-blueprint/60">
-          {project.keyMetrics.slice(0, 2).map((m, idx) => (
-            <div key={idx} className="p-3.5">
-              <dd className="font-display text-xl font-bold text-pitch tabular-nums">
-                {m.value}
-              </dd>
-              <dt className="font-mono text-xs font-semibold text-pitch/80 mt-0.5">
-                {m.label}
-              </dt>
+          <div className="space-y-4">
+            <dl className="grid grid-cols-2 border-2 border-pitch divide-x-2 divide-pitch bg-blueprint/60">
+              {project.keyMetrics.slice(0, 2).map((m, idx) => (
+                <div key={idx} className="p-3.5">
+                  <dd className="font-display text-xl font-bold text-pitch tabular-nums">
+                    {m.value}
+                  </dd>
+                  <dt className="font-mono text-xs font-semibold text-pitch/80 mt-0.5">
+                    {m.label}
+                  </dt>
+                </div>
+              ))}
+            </dl>
+
+            <div className="flex flex-wrap gap-1.5">
+              {project.techStack.slice(0, 6).map((t) => (
+                <span
+                  key={t}
+                  className="px-2.5 py-1 border border-pitch/60 bg-white font-mono text-xs font-semibold text-pitch"
+                >
+                  {t}
+                </span>
+              ))}
+              {project.techStack.length > 6 && (
+                <span className="px-2 py-1 font-mono text-xs font-bold text-cobalt">
+                  +{project.techStack.length - 6}
+                </span>
+              )}
             </div>
-          ))}
-        </dl>
-
-        <div className="flex flex-wrap gap-1.5 mb-4 lg:mb-0">
-          {project.techStack.slice(0, 5).map((t) => (
-            <span
-              key={t}
-              className="px-2.5 py-1 border border-pitch/60 bg-white font-mono text-xs font-semibold text-pitch"
-            >
-              {t}
-            </span>
-          ))}
-          {project.techStack.length > 5 && (
-            <span className="px-2 py-1 font-mono text-xs font-bold text-cobalt">
-              +{project.techStack.length - 5}
-            </span>
-          )}
+          </div>
         </div>
       </div>
-    </div>
+    ) : (
+      <>
+        <ProjectMedia projectId={project.id} description={project.demoDescription} />
+
+        <div className="p-6 flex-1 flex flex-col justify-between">
+          <div>
+            <h3 className="font-display font-bold tracking-tight text-pitch uppercase text-2xl mb-1.5">
+              {project.title}
+            </h3>
+            <p className="font-mono text-xs font-bold text-cobalt mb-3">
+              {project.shortTagline}
+            </p>
+            <p className="text-sm sm:text-base text-pitch/85 leading-relaxed mb-5">
+              {project.summary}
+            </p>
+          </div>
+
+          <div>
+            <dl className="grid grid-cols-2 border-2 border-pitch divide-x-2 divide-pitch mb-4 bg-blueprint/60">
+              {project.keyMetrics.slice(0, 2).map((m, idx) => (
+                <div key={idx} className="p-3.5">
+                  <dd className="font-display text-xl font-bold text-pitch tabular-nums">
+                    {m.value}
+                  </dd>
+                  <dt className="font-mono text-xs font-semibold text-pitch/80 mt-0.5">
+                    {m.label}
+                  </dt>
+                </div>
+              ))}
+            </dl>
+
+            <div className="flex flex-wrap gap-1.5">
+              {project.techStack.slice(0, 5).map((t) => (
+                <span
+                  key={t}
+                  className="px-2.5 py-1 border border-pitch/60 bg-white font-mono text-xs font-semibold text-pitch"
+                >
+                  {t}
+                </span>
+              ))}
+              {project.techStack.length > 5 && (
+                <span className="px-2 py-1 font-mono text-xs font-bold text-cobalt">
+                  +{project.techStack.length - 5}
+                </span>
+              )}
+            </div>
+          </div>
+        </div>
+      </>
+    )}
 
     {/* Footer */}
     <div className="px-6 py-4 border-t-2 border-pitch bg-blueprint/50 flex flex-wrap items-center justify-between gap-3">

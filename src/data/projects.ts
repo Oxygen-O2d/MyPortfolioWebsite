@@ -10,7 +10,7 @@ export const projectsData: Project[] = [
     year: "2026",
     platform: "Windows Desktop (Edge WebView2)",
     summary: "A privacy-first Windows desktop assistant that turns local PDF collections into a page-cited, exam-ready research workspace using hybrid dense + sparse retrieval, local Ollama inference tuned for 6 GB VRAM GPUs, and an optional multi-provider cloud fallback inside a 3-stage morphing native shell.",
-    demoDescription: "Demo: Switching between the spotlight pill, popover, and full workspace while clicking an inline citation to highlight its PDF page.",
+    demoDescription: "How it works: PDFs are split into chunks, dense and keyword search merge via RRF, an answer appears with a page citation, and that page highlights.",
     isFlagship: true,
     keyMetrics: [
       { label: "VRAM Target", value: "6 GB", subtext: "Consumer GPU + CPU offload" },
@@ -161,7 +161,7 @@ export const projectsData: Project[] = [
     year: "2026",
     platform: "Chrome Extension (Manifest V3)",
     summary: "A 100% self-contained Chrome Extension for contextual AI document analysis. Replaces cloud server dependencies and heavy WASM vectors with a pure JavaScript BM25 ranking algorithm, native IndexedDB persistence, and an isolated Offscreen Document pipeline.",
-    demoDescription: "Demo: Indexing a PDF inside the Chrome side panel and streaming answers using local BM25 chunk retrieval.",
+    demoDescription: "How it works: A PDF is read, chunked, stored, and ranked with BM25 inside the browser. Only the question and top 4 chunks are sent to the LLM provider to stream the answer.",
     isFlagship: true,
     keyMetrics: [
       { label: "Retrieval Latency", value: "<8ms", subtext: "Zero-network in-browser search" },
@@ -258,7 +258,7 @@ export const projectsData: Project[] = [
     year: "2026",
     platform: "PyTorch / Streamlit",
     summary: "A deepfake and digital media forensics engine combining spatial convolutional feature extractors with Steganalysis Rich Models (SRM) to isolate high-frequency pixel blending artifacts, feeding temporal sequences into a Bidirectional LSTM to expose frame-to-frame synthesis jitter.",
-    demoDescription: "Demo: Running a video clip through the multi-stage forensic pipeline and viewing the classification output in Streamlit.",
+    demoDescription: "How it works: Video frames are cropped to the face, analyzed for spatial and SRM noise-residual artifacts, linked across time with a Bi-LSTM, and scored for the verdict.",
     isFlagship: true,
     keyMetrics: [
       { label: "Detection AUC", value: "94.7%", subtext: "Benchmarked on FaceForensics++" },
@@ -355,7 +355,7 @@ export const projectsData: Project[] = [
     year: "2026",
     platform: "Python / Streamlit",
     summary: "An automated license plate localization and character recognition engine tailored for real-world Indian road conditions. Combines a custom fine-tuned YOLOv8 bounding box detector with morphological filtering and optical character recognition.",
-    demoDescription: "Demo: Uploading a vehicle image to detect the license plate box, crop the plate, and read the text with EasyOCR.",
+    demoDescription: "How it works: A vehicle image is checked with YOLOv8, cropped to the plate region, converted to grayscale, and read as text with EasyOCR (example plate is fictional).",
     isFlagship: false,
     keyMetrics: [
       { label: "Localization mAP50", value: "96.4%", subtext: "Custom Indian vehicle dataset" },
@@ -452,7 +452,7 @@ export const projectsData: Project[] = [
     year: "2026",
     platform: "Python CLI / Cross-Platform",
     summary: "A modular 4-phase cryptographic pipeline engineered for academic transcript protection and verification. Implements symmetric envelope encryption, asymmetric key exchange, integrity hashing, and digital signature authentication with automated attack test suites.",
-    demoDescription: "Demo: Running the 4-phase encryption and verification scripts alongside the automated tamper test suite.",
+    demoDescription: "How it works: The transcript is encrypted, the session key is wrapped, integrity is checked, it is signed, and a tampered copy is rejected.",
     isFlagship: false,
     keyMetrics: [
       { label: "Tamper Detection", value: "100%", subtext: "Single-bit modification rejection" },

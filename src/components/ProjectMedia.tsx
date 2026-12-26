@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Play, Pause } from 'lucide-react';
+import { ProjectHowItWorks } from './ProjectHowItWorks';
 
 interface ProjectMediaProps {
   projectId: string;
@@ -78,8 +79,29 @@ export const ProjectMedia: React.FC<ProjectMediaProps> = ({
     }
   }, [inView, userPaused, reducedMotion, userRequestedPlay, showVideo]);
 
-  // If both video and poster are unavailable, hide the media area completely
-  if (!showVideo && !showPoster) return null;
+  // If no real video exists in public/projects/, show the animated "How it works" illustration
+  if (!showVideo) {
+    if (showPoster) {
+      return (
+        <figure className="border-b-2 border-pitch bg-blueprint/40">
+          <div className="relative aspect-video w-full overflow-hidden bg-pitch">
+            <img
+              src={`./projects/${projectId}.webp`}
+              alt={description}
+              loading="lazy"
+              onError={() => setPosterFailed(true)}
+              className="w-full h-full object-cover"
+            />
+          </div>
+          <figcaption className="px-5 py-2.5 text-sm text-pitch/80 bg-white border-t-2 border-pitch leading-snug">
+            {description}
+          </figcaption>
+        </figure>
+      );
+    }
+
+    return <ProjectHowItWorks projectId={projectId} description={description} />;
+  }
 
   const posterUrl = showPoster ? `./projects/${projectId}.webp` : undefined;
 
@@ -104,54 +126,42 @@ export const ProjectMedia: React.FC<ProjectMediaProps> = ({
   return (
     <figure ref={containerRef} className="border-b-2 border-pitch bg-blueprint/40">
       <div className="relative aspect-video w-full overflow-hidden bg-pitch">
-        {showVideo ? (
-          <>
-            <video
-              ref={videoRef}
-              muted
-              loop
-              playsInline
-              preload="none"
-              poster={posterUrl}
-              aria-label={description}
-              onPlay={() => setIsPlaying(true)}
-              onPause={() => setIsPlaying(false)}
-              onError={() => setVideoFailed(true)}
-              className="w-full h-full object-cover"
-            >
-              {hasMp4 && <source src={`./projects/${projectId}.mp4`} type="video/mp4" />}
-              {hasWebm && <source src={`./projects/${projectId}.webm`} type="video/webm" />}
-            </video>
+        <video
+          ref={videoRef}
+          muted
+          loop
+          playsInline
+          preload="none"
+          poster={posterUrl}
+          aria-label={description}
+          onPlay={() => setIsPlaying(true)}
+          onPause={() => setIsPlaying(false)}
+          onError={() => setVideoFailed(true)}
+          className="w-full h-full object-cover"
+        >
+          {hasMp4 && <source src={`./projects/${projectId}.mp4`} type="video/mp4" />}
+          {hasWebm && <source src={`./projects/${projectId}.webm`} type="video/webm" />}
+        </video>
 
-            <button
-              type="button"
-              onClick={handleTogglePlay}
-              aria-label={isPlaying ? 'Pause project demo video' : 'Play project demo video'}
-              aria-pressed={isPlaying}
-              className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 bg-white text-pitch border-2 border-pitch bp-shadow-sm hover:bg-cobalt hover:text-white font-mono text-xs font-bold uppercase transition-colors"
-            >
-              {isPlaying ? (
-                <>
-                  <Pause className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Pause</span>
-                </>
-              ) : (
-                <>
-                  <Play className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Play</span>
-                </>
-              )}
-            </button>
-          </>
-        ) : (
-          <img
-            src={posterUrl}
-            alt={description}
-            loading="lazy"
-            onError={() => setPosterFailed(true)}
-            className="w-full h-full object-cover"
-          />
-        )}
+        <button
+          type="button"
+          onClick={handleTogglePlay}
+          aria-label={isPlaying ? 'Pause project demo video' : 'Play project demo video'}
+          aria-pressed={isPlaying}
+          className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 bg-white text-pitch border-2 border-pitch bp-shadow-sm hover:bg-cobalt hover:text-white font-mono text-xs font-bold uppercase transition-colors"
+        >
+          {isPlaying ? (
+            <>
+              <Pause className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Pause</span>
+            </>
+          ) : (
+            <>
+              <Play className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Play</span>
+            </>
+          )}
+        </button>
       </div>
 
       <figcaption className="px-5 py-2.5 text-sm text-pitch/80 bg-white border-t-2 border-pitch leading-snug">
